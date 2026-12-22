@@ -335,7 +335,7 @@ export const GET: APIRoute = ({ site: origen }) => {
       // modelo lo copiaba tal cual, escribiendo mal la única empresa a la que el
       // cliente le va a pasar la tarjeta.
       ebotCostos.map((c) => `${c.concepto} — ${c.price}, ${c.aQuien}`).join('; ') +
-      `. Son aproximados para un negocio normal, y el panel te muestra el gasto al día.`,
+      `. Lo que depende de tus mensajes lo calculamos contigo antes de que compres, y el panel te muestra el gasto al día.`,
   });
 
   add({
@@ -840,10 +840,10 @@ export const GET: APIRoute = ({ site: origen }) => {
     ...plans.map((p) => p.price),
     diagnostico.price,
     ebot.price,
-    // Los dos gastos mensuales de eBot no los cobramos nosotros, pero el bot
+    // Los gastos mensuales de eBot no los cobramos nosotros, pero el bot
     // los dice igual — y si no están en la lista blanca, la respuesta correcta
-    // se bloquea como si fuera inventada. El rango "$1–2" se parte igual que
-    // los de módulos y Care.
+    // se bloquea como si fuera inventada. Los que van sin cifra («Según tus
+    // mensajes») se caen solos en el filtro del final.
     ...ebotCostos.flatMap((c) => c.price.split(/[–-]/).map((s) => s.trim())),
     // Los tres de seguridad son todos rangos, así que se parten igual que los
     // de módulos y Care: sin esto, la mitad de cada horquilla se bloquearía
@@ -851,6 +851,9 @@ export const GET: APIRoute = ({ site: origen }) => {
     ...securityPlans.flatMap((p) => p.price.split(/[–-]/).map((s) => s.trim())),
     ...modules.flatMap((m) => m.price.split(/[–-]/).map((s) => s.trim())),
     ...carePlans.flatMap((c) => c.price.split(/[–-]/).map((s) => s.trim())),
+    // La referencia del mercado que cita Corporate («el WordPress de $1,200 de
+    // las agencias»). Antes entraba sola porque Commerce costaba lo mismo.
+    '$1,200',
     '$40',
     '$15',
   ]

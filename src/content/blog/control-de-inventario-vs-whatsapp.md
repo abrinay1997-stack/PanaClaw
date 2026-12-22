@@ -23,7 +23,7 @@ Esa parte sigue siendo tuya: una venta que cierras por chat o en persona la rest
 
 ## ¿Para qué plan es esto, y para cuál no?
 
-El Control de inventario es una capacidad avanzada: se suma a un plan web, pago único de $550. Una aclaración antes de que la pregunta cueste dinero: si tu plan es **Commerce** ($1,200), ya trae su propio catálogo con control de stock incluido en el precio — pagar los $550 encima sería pagar dos veces por lo mismo, y es justo el error que nuestro cotizador bloquea antes de dejarlo salir. Tiene sentido pagarlo aparte cuando quieres el conteo exacto sin abrir todavía una tienda completa con carrito de compra — por ejemplo, sobre Corporate, mientras sigues cerrando la venta por WhatsApp.
+El Control de inventario es una capacidad avanzada: se suma a un plan web, pago único de $550. Una aclaración antes de que la pregunta cueste dinero: si tu plan es **Commerce** ($1,800), ya trae su propio catálogo con control de stock incluido en el precio — pagar los $550 encima sería pagar dos veces por lo mismo, y es justo el error que nuestro cotizador bloquea antes de dejarlo salir. Tiene sentido pagarlo aparte cuando quieres el conteo exacto sin abrir todavía una tienda completa con carrito de compra — por ejemplo, sobre Corporate, mientras sigues cerrando la venta por WhatsApp.
 
 ## Lo que esto no hace
 

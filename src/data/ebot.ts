@@ -244,12 +244,17 @@ export interface EbotCosto {
 }
 
 /**
- * Los dos gastos que NO son nuestros.
+ * Los gastos que NO son nuestros.
  *
  * Van publicados con el mismo tamaño que el precio de la implementación porque
- * son parte del precio real. Un producto que anuncia un pago único y calla dos
+ * son parte del precio real. Un producto que anuncia un pago único y calla las
  * cuentas mensuales es exactamente la letra chica que el resto del sitio dice
  * no tener.
+ *
+ * Solo la nube lleva cifra: es la única fija. La IA y WhatsApp se cobran por
+ * mensaje (WhatsApp, desde el 2026-10-01), así que un número «para un negocio
+ * normal» se queda corto en cuanto el negocio tiene movimiento. Decisión del
+ * dueño, 2026-12-22: se calcula con cada cliente antes de vender.
  */
 export const ebotCostos: EbotCosto[] = [
   {
@@ -262,11 +267,18 @@ export const ebotCostos: EbotCosto[] = [
   {
     concepto: 'El cerebro que piensa',
     corto: 'tu llave de IA',
-    price: '$1–2 al mes',
+    price: 'Según tus mensajes',
     aQuien: 'Se paga a la empresa de IA que elijas',
     // Sin repetir aquí lo del gasto al día: ya lo dice la entradilla de la
     // sección, tres centímetros más arriba y en la misma pantalla.
-    desc: 'Es tu propia llave de inteligencia artificial: pagas solo lo que el agente piensa, y solo mientras piensa. Un negocio normal ronda esa cifra; un mes flojo cuesta menos.',
+    desc: 'Es tu propia llave de inteligencia artificial: pagas solo lo que el agente piensa, y solo mientras piensa. Lo calculamos contigo antes de que compres, con los mensajes que recibes de verdad.',
+  },
+  {
+    concepto: 'Los mensajes de WhatsApp',
+    corto: 'WhatsApp',
+    price: 'Según tus mensajes',
+    aQuien: 'Se paga a Meta',
+    desc: 'Meta, la dueña de WhatsApp, regala las primeras 1,000 respuestas de cada mes y cobra las que pasen de ahí. Entra en el mismo cálculo, antes de que compres.',
   },
 ];
 
@@ -286,7 +298,7 @@ export const ebotIncluye: string[] = [
  * aparte, es que el cliente se entere después.
  */
 export const ebotNoIncluye: string[] = [
-  'Las dos cuentas de arriba: se pagan a Cloudflare y a la empresa de IA, no a nosotros',
+  'Las cuentas de cada mes: se pagan a Cloudflare, a la empresa de IA y a Meta, no a nosotros',
   'Escribir desde cero los documentos de tu negocio, si todavía no existen',
   `Cargarle más material del de la carga inicial, o los cambios que pidas pasados los ${AJUSTES} de ajustes: se cotizan aparte`,
   'Atender las conversaciones a diario por ti — eso sigue siendo tuyo',
@@ -319,7 +331,7 @@ export const ebotPropiedad: EbotHecho[] = [
   },
   {
     k: 'Sin mensualidad nuestra',
-    desc: `Pagas los ${PRECIO} una vez. No hay cuota de plataforma, ni límite de mensajes, ni un precio que suba el año que viene porque a nosotros nos convenga.`,
+    desc: `Pagas los ${PRECIO} una vez. No hay cuota de plataforma, ni un tope de mensajes puesto por nosotros, ni un precio que suba el año que viene porque a nosotros nos convenga.`,
   },
 ];
 
@@ -339,7 +351,7 @@ export interface EbotFaq {
 export const ebotFaq: EbotFaq[] = [
   {
     q: `¿Por qué ${PRECIO} si esto en otro lado cuesta una mensualidad?`,
-    a: `Porque no te lo alquilamos. El programa es abierto y ya está hecho; los ${PRECIO} son el trabajo de montarlo en tu cuenta, conectar tus canales y enseñarle lo que tu negocio sabe, y no se repiten nunca. Lo que sigue pagando cada mes no lo cobramos nosotros: son los $5 de la nube y el gasto de tu llave de IA, que van directo a esas dos empresas — con eso, en un año pagas menos que tres meses de casi cualquier plataforma que te lo alquile.`,
+    a: `Porque no te lo alquilamos. El programa es abierto y ya está hecho; los ${PRECIO} son el trabajo de montarlo en tu cuenta, conectar tus canales y enseñarle lo que tu negocio sabe, y no se repiten nunca. Lo que sigue pagando cada mes no lo cobramos nosotros: son los $5 de la nube y lo que gasten tus mensajes en IA y en WhatsApp, que va directo a esas empresas. Ese gasto depende de cuántos mensajes recibes, y te lo calculamos antes de que compres.`,
   },
   {
     q: '¿El agente va a engañar a mis clientes?',

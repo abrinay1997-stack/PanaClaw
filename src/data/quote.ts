@@ -28,7 +28,7 @@
  * los tres pasos con opciones incompatibles, y no es cosmética:
  *
  *  · Paso 2 — se podía elegir «Vender en línea» y luego «Una sola página, desde
- *    $295», y cobrar $1,200. El motor siempre se quedó con el plan más alto (lo
+ *    $295», y cobrar $1,800. El motor siempre se quedó con el plan más alto (lo
  *    correcto), pero la etiqueta anunciaba un precio que en ese contexto era
  *    imposible. Una etiqueta que miente es exactamente lo que el resto del
  *    cotizador está construido para evitar.
@@ -328,13 +328,21 @@ export interface CapabilityRule {
 /**
  * La nota de eBot en el desglose. Se compone de `ebot.ts`, como todo lo demás:
  * el cotizador suma la implementación y solo la implementación — decir «total»
- * sin mencionar las dos cuentas mensuales sería el mismo engaño que la página de
+ * sin mencionar las cuentas mensuales sería el mismo engaño que la página de
  * eBot evita publicándolas en grande.
  */
 const ebotNota =
   `Pago único. Aparte pagas por tu cuenta ` +
-  ebotCostos.map((c) => `${c.price.replace(' al mes', '')}/mes de ${c.corto}`).join(' y ') +
-  '.';
+  ebotCostos
+    .filter((c) => c.price.includes('$'))
+    .map((c) => `${c.price.replace(' al mes', '')}/mes de ${c.corto}`)
+    .join(' y ') +
+  `, más ` +
+  ebotCostos
+    .filter((c) => !c.price.includes('$'))
+    .map((c) => c.corto)
+    .join(' y ') +
+  ` según tus mensajes: lo calculamos contigo antes de que compres.`;
 
 export const CAPABILITIES: Record<string, CapabilityRule> = {
   form: { includedFrom: 'start' }, // los cuatro planes lo traen
@@ -578,7 +586,7 @@ function capabilityState(cap: string, answers: Answers): OptionState | null {
  * Antes solo las capacidades sabían lo que costaban en su contexto; los otros
  * pasos enseñaban un precio fijo escrito en el render y ahí se quedaba. Por eso
  * «Una sola página · Desde $295» seguía diciendo $295 después de elegir «Vender
- * en línea», que la deja en $1,200. Un solo sitio decide, para los cuatro
+ * en línea», que la deja en $1,800. Un solo sitio decide, para los cuatro
  * pasos, qué cuesta cada opción y si se puede marcar.
  */
 export function optionState(stepId: string, value: string, answers: Answers): OptionState | null {

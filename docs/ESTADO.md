@@ -185,10 +185,10 @@ Todo esto es programable aquí y ninguna pieza necesita dinero.
 | 17 | **El envío del cotizador solo sale por WhatsApp.** En escritorio sin WhatsApp Web el flujo se corta. `/contacto` ya no depende de eso. | `[tuyo]` + `[cuenta]` |
 | 18 | **Revisar el mapeo respuesta → plan del cotizador.** Los precios son tuyos; las reglas que deciden qué plan corresponde a cada respuesta son una propuesta mía, no una decisión tomada. Vive entero en `src/data/quote.ts`. Desde el 2026-08-11 esas reglas además APAGAN opciones —«Rehacer el que tengo» deja fuera «Una sola página», por ejemplo—, así que revisarlas ya no es solo cosmético. | `[tuyo]` |
 | 19 | **Comprobar que los envíos del formulario llegan.** `formDestination` vale `'whatsapp'` (decisión del dueño, 7-nov-2026, por la mudanza a Cloudflare): el formulario abre WhatsApp con el mensaje redactado y no guarda nada. Falta un envío de prueba desde el sitio ya en Cloudflare. | `[tuyo]` |
-| 31 | **Commerce cobra $650 por el panel que `/planes` dice que incluye.** El plan se vende con «Panel para gestionar tus pedidos» y el módulo «Panel de control» se cobra igual: Commerce + panel = $1,850. Rompe la regla 2. **Decisión tuya:** ¿son la misma cosa? Si lo son, `panel` gana `includedFrom: 'commerce'`; si no, los dos nombres tienen que dejar de ser la misma palabra. | `[tuyo]` |
+| 31 | **Commerce cobra $650 por el panel que `/planes` dice que incluye.** El plan se vende con «Panel para gestionar tus pedidos» y el módulo «Panel de control» se cobra igual: Commerce + panel = $2,450. Rompe la regla 2. **Decisión tuya:** ¿son la misma cosa? Si lo son, `panel` gana `includedFrom: 'commerce'`; si no, los dos nombres tienen que dejar de ser la misma palabra. | `[tuyo]` |
 | 32 | **«Un sistema a medida» cotiza $850 pelado.** Su propio texto promete reservas, portal y panel —$2,000 en módulos— y si no se marcan en el paso 3 sale Corporate a secas, con la etiqueta «Total estimado». **Decisión tuya:** ¿premarcar esas tres capacidades al elegirlo, o solo advertir? | `[tuyo]` |
 | 33 | **«Salir en Google» exige Corporate mientras Launch se vende como «preparada para salir en Google».** Lo que de verdad exige Corporate es el blog. O se renombra la capacidad, o Launch deja de prometerlo: hoy `/planes` y el cotizador dan dos respuestas distintas a la misma pregunta. | `[código]` |
-| 34 | **Las etiquetas «Desde $X» del paso 2 mienten en cuanto el paso 1 sube el plan.** Con «Vender en línea» marcado, las cuatro opciones de tamaño anuncian $295, $450, $850 y $1,200 — y las cuatro dan $1,200. Las capacidades ya enseñan su delta real desde el 2026-08-06; los pasos de plan siguen sin hacerlo. | `[código]` |
+| 34 | **Las etiquetas «Desde $X» del paso 2 mienten en cuanto el paso 1 sube el plan.** Con «Vender en línea» marcado, las cuatro opciones de tamaño anuncian $295, $450, $850 y $1,800 — y las cuatro dan $1,800. Las capacidades ya enseñan su delta real desde el 2026-08-06; los pasos de plan siguen sin hacerlo. | `[código]` |
 | 35 | **«Recibir mensajes por WhatsApp» es una opción que no puede hacer nada.** Está incluida en los cuatro planes, así que siempre sale bloqueada. Sacarla del paso y dejarla como línea fija acorta el paso más largo del cotizador. | `[código]` |
 
 **Hecho el 2026-08-06 (auditoría del cotizador).** Cerrados: el envío vuelve a
@@ -708,6 +708,13 @@ producto hacía:
 
 Los dos gastos que paga el cliente por su cuenta no se tocan: los $5 al mes de
 la nube y la llave de IA siguen publicados con el mismo tamaño que el precio.
+
+**Hecho el 2026-12-22 (Commerce pasa a $1,800 y el mensual de eBot deja de
+llevar cifra).** El `$1–2 al mes` de la IA se quedaba corto en cuanto el negocio
+tenía movimiento, y desde el 2026-10-01 WhatsApp cobra las respuestas que pasan
+de 1,000 al mes por número. Ahora se publican los $5 de la nube y, aparte, la IA
+y WhatsApp «según tus mensajes», calculado con cada cliente antes de vender.
+El `$1,200` del WordPress de agencia es la referencia del mercado y no cambia.
 
 **Hecho el 2026-08-11 (eBot pasa a $499).** El precio sube de $70 a $499 y se
 propaga solo: `/ebot`, la portada, `/servicios` (incluida su meta descripción,

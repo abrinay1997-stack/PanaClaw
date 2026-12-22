@@ -47,4 +47,4 @@ WhatsApp Business necesita que tú elijas y mandes la respuesta correcta, cada v
 
 ## Cómo lo montamos en PanaClaw
 
-[eBot](/ebot/) cuesta $499, pago único, y se monta en 3 a 5 días. Aparte se pagan $5 al mes a Cloudflare, la nube donde vive, y $1 a $2 al mes a la empresa de inteligencia artificial que elijas — directo a esas dos empresas, nunca a nosotros, y nunca sumados al precio principal. Si le preguntan si es un bot, lo admite.
+[eBot](/ebot/) cuesta $499, pago único, y se monta en 3 a 5 días. Aparte se pagan $5 al mes a Cloudflare, la nube donde vive, y dos gastos que dependen de cuántos mensajes recibes: la inteligencia artificial y, si pasas de lo gratis, WhatsApp. Lo calculamos contigo antes de que compres, y se paga directo a esas empresas, nunca a nosotros. Si le preguntan si es un bot, lo admite.

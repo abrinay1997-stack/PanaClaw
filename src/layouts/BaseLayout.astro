@@ -96,7 +96,7 @@ const ogImage = new URL(withBase('og.png'), origin).toString();
  *                 (es 100% remoto), pero la locality/country ya localiza.
  * - `priceRange`→ los valores del catálogo, calculados de plans.ts sería ideal,
  *                 pero como este archivo no lo importa y no vale la pena
- *                 acoplar, se pone el rango a mano ($295 - $1200); si cambia,
+ *                 acoplar, se pone el rango a mano ($295 - $1800); si cambia,
  *                 sale del build igual porque `astro check` no lo valida.
  * - `sameAs`    → URLs de los perfiles sociales. Es la señal más fuerte para
  *                 DESAMBIGUAR "panaclaw" (que Google confunde con "panaclub").
@@ -116,7 +116,7 @@ const orgSchema = {
   url: new URL(routes.home, origin).toString(),
   logo: new URL(withBase('icon-512.png'), origin).toString(),
   image: ogImage,
-  priceRange: '$295 - $1200',
+  priceRange: '$295 - $1800',
   areaServed: {
     '@type': 'Country',
     name: 'Panama',

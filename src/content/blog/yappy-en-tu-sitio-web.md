@@ -29,7 +29,7 @@ El panel es tuyo. La gestión del día a día —empacar, entregar, avisar cuand
 
 ## El plazo y el precio, sin adivinar
 
-Commerce cuesta **$1,200**, se entrega en **15–20 días** y trae **4 rondas de cambios** incluidas. El reloj empieza cuando entregas tu material y la mitad del pago — no desde la primera conversación.
+Commerce cuesta **$1,800**, se entrega en **15–20 días** y trae **4 rondas de cambios** incluidas. El reloj empieza cuando entregas tu material y la mitad del pago — no desde la primera conversación.
 
 ## Cómo lo montamos en PanaClaw
 

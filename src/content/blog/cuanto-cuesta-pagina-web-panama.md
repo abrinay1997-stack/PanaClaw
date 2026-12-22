@@ -52,6 +52,6 @@ Un sitio de $300 y uno de $800 pueden verse casi iguales el día 1. La diferenci
 
 ## El rango de PanaClaw, para que quede claro
 
-Nuestros cuatro planes van de $295 a $1,200, con precio y fecha cerrados **por escrito** antes de empezar. Están [publicados aquí](/planes/) con lo que incluye cada uno. Si quieres saber la cifra exacta para tu caso concreto, [el cotizador](/cotizador/) la calcula en cuatro respuestas, sin pedirte datos primero.
+Nuestros cuatro planes van de $295 a $1,800, con precio y fecha cerrados **por escrito** antes de empezar. Están [publicados aquí](/planes/) con lo que incluye cada uno. Si quieres saber la cifra exacta para tu caso concreto, [el cotizador](/cotizador/) la calcula en cuatro respuestas, sin pedirte datos primero.
 
 Y si lo que quieres es que revisemos tu sitio actual antes de decidir, el [Diagnóstico de Ventas](/servicios/#diagnostico) cuesta $49 y te decimos exactamente por qué no está convirtiendo.

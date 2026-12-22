@@ -15,7 +15,7 @@ No los cuatro por igual. Start, nuestra página de $295, no lleva nada de esto �
 
 - **Launch ($450):** preparada para salir en Google. Una sola página a medida, hecha para que la publicidad tenga dónde caer.
 - **Corporate ($850):** blog y todo listo para salir en Google, además de hasta 10 páginas y un panel para que edites el contenido tú mismo.
-- **Commerce ($1,200):** todo lo de Corporate, con catálogo y cobro en línea encima.
+- **Commerce ($1,800):** todo lo de Corporate, con catálogo y cobro en línea encima.
 
 Esto es un hecho verificable, no una promesa: el sitio se construye de una forma que Google puede leer entera, desde el día uno.
 

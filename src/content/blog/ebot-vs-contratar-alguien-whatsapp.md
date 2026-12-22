@@ -35,15 +35,15 @@ Contesta a cualquier hora con lo que tú le enseñaste sobre tu negocio — prec
 
 ## Lo que cuesta eBot
 
-Los $499 son pago único y no incluyen los dos costos de terceros: $5 al mes a Cloudflare, la nube donde vive, y $1 a $2 al mes a la empresa de inteligencia artificial que elijas. Se pagan directo a esas dos empresas, con la tarjeta del cliente — nunca a PanaClaw, y nunca se suman al precio principal como si fueran una cuota nuestra.
+Los $499 son pago único y no incluyen los costos de terceros: $5 al mes a Cloudflare, la nube donde vive, y dos que dependen de cuántos mensajes recibes: la inteligencia artificial y WhatsApp, que cobra cuando pasas de lo gratis. Ese gasto lo calculamos contigo antes de que compres. Se paga directo a esas empresas, con la tarjeta del cliente — nunca a PanaClaw, y nunca se suma al precio principal como si fueran una cuota nuestra.
 
 Y tiene límites reales: si el cliente se molesta, pide hablar con una persona o pregunta algo delicado, deja de contestar y avisa — prefiere callarse antes que inventar. No vende activamente como lo haría alguien contratado, y no escribe desde cero los documentos del negocio si todavía no existen.
 
 ## La cuenta real, mes a mes
 
-Aquí está el cálculo que importa, y lo puedes hacer con tu propio número, no con el nuestro: divide los $499 entre lo que ibas a pagarle cada mes a una persona o a una plataforma alquilada. Ese número de meses es lo que tarda eBot en pagarse solo.
+Aquí está el cálculo que importa, y lo puedes hacer con tu propio número, no con el nuestro: divide los $499 entre lo que ibas a pagarle cada mes a una persona o a una plataforma alquilada. Ese número de meses es, más o menos, lo que tarda eBot en pagarse solo: a tu cuenta réstale antes lo que vas a gastar en mensajes.
 
-Después de esos meses, contratar a alguien o alquilar un bot te sigue costando exactamente lo mismo que costaba el primer mes — para siempre. Con eBot, lo único que sigue saliendo son los $5 al mes de Cloudflare y el $1 a $2 de la inteligencia artificial, y esos existirían de todas formas si montaras cualquier otro asistente automático: no es un cobro que hayamos inventado nosotros.
+Después de esos meses, contratar a alguien o alquilar un bot te sigue costando exactamente lo mismo que costaba el primer mes — para siempre. Con eBot, lo único que sigue saliendo son los $5 al mes de Cloudflare y lo que gasten tus mensajes en inteligencia artificial y WhatsApp, y esos gastos existirían de todas formas si montaras cualquier otro asistente automático: no es un cobro que hayamos inventado nosotros.
 
 ## Cuándo elegir cada uno
 
@@ -57,4 +57,4 @@ Las tres son válidas. La que no lo es, es no saber cuál estás pagando.
 
 ## Cómo lo montamos en PanaClaw
 
-[eBot](/ebot/) cuesta $499, pago único, y se monta en 3 a 5 días una vez que nos das acceso a tus cuentas y tu material. Antes de entregarlo, lo probamos en vivo con un mensaje real desde tu teléfono. Los dos costos de terceros — $5 al mes a Cloudflare y $1 a $2 al mes a la inteligencia artificial — están publicados con el mismo tamaño que el precio principal, no en una nota al pie.
+[eBot](/ebot/) cuesta $499, pago único, y se monta en 3 a 5 días una vez que nos das acceso a tus cuentas y tu material. Antes de entregarlo, lo probamos en vivo con un mensaje real desde tu teléfono. Los costos de terceros — $5 al mes a Cloudflare, más la inteligencia artificial y WhatsApp según tus mensajes — están publicados con el mismo tamaño que el precio principal, no en una nota al pie.

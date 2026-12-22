@@ -53,6 +53,6 @@ Antes del «lo quiero» casi siempre hay una duda pequeña: la talla, el color e
 
 Ninguna de las cinco se contesta bien dentro de una conversación de Instagram que depende de que tú estés en línea. Necesitan quedar escritas en un solo lugar, siempre visibles, sin que nadie tenga que preguntar primero.
 
-Nuestro plan [Commerce](/planes/) está hecho justo para eso: cobra con Yappy, tarjeta y PayPal, lleva catálogo con control de stock y un panel para gestionar los pedidos — todo en una página que es tuya, no un perfil que Meta te presta. Cuesta $1,200, con precio y fecha cerrados por escrito antes de empezar, y está publicado con lo que incluye y lo que no.
+Nuestro plan [Commerce](/planes/) está hecho justo para eso: cobra con Yappy, tarjeta y PayPal, lleva catálogo con control de stock y un panel para gestionar los pedidos — todo en una página que es tuya, no un perfil que Meta te presta. Cuesta $1,800, con precio y fecha cerrados por escrito antes de empezar, y está publicado con lo que incluye y lo que no.
 
 Si primero quieres saber qué te está frenando la venta en lo que ya tienes, el [Diagnóstico de Ventas](/servicios/#diagnostico) cuesta $49 y te lo dice en un informe con llamada incluida.

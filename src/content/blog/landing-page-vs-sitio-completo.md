@@ -36,7 +36,7 @@ Commerce además suma catálogo, carrito y cobro en línea —con Yappy, tarjeta
 | Start | $295 | 72 horas | 4–5 secciones, una página | No |
 | Launch | $450 | 4–5 días | 7 secciones a medida, una página | No |
 | Corporate | $850 | 8–12 días | Hasta 10 páginas, con blog | Sí |
-| Commerce | $1,200 | 15–20 días | Corporate + tienda en línea | Sí |
+| Commerce | $1,800 | 15–20 días | Corporate + tienda en línea | Sí |
 
 **El corte real está entre Launch y Corporate, y es el panel de edición.** No es una diferencia de tamaño solamente: es si los cambios los haces tú, o nos escribes y los hacemos nosotros. Es la característica que más se malinterpreta en una venta, y la que más caro sale prometer de más.
 

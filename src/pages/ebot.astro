@@ -6,8 +6,8 @@
  * dos cosas respecto a `/planes`:
  *
  * 1. **El precio no basta.** Con la cifra delante, la pregunta que frena no es
- *    «¿es caro?» sino «¿dónde está la trampa?». Por eso los dos gastos que no
- *    cobramos nosotros —la nube y la llave de IA— van publicados con el mismo
+ *    «¿es caro?» sino «¿dónde está la trampa?». Por eso los gastos que no
+ *    cobramos nosotros —la nube, la llave de IA y WhatsApp— van publicados con el mismo
  *    tamaño que la implementación, y no en una nota al pie. Callarlos sería la
  *    letra chica que el resto del sitio dice no tener.
  * 2. **Hay que enseñar el panel por dentro.** Un plan de web se entiende sin
@@ -304,7 +304,7 @@ const mensajes: Record<string, [string, string]> = {
     <div class="container">
       <Reveal>
         <span class="eyebrow">Qué cuesta de verdad</span>
-        <h2 class="section-title">{ebot.price} una vez. <span class="muted">Y dos cuentas que no nos pagas a nosotros.</span></h2>
+        <h2 class="section-title">{ebot.price} una vez. <span class="muted">Y unas cuentas que no nos pagas a nosotros.</span></h2>
       </Reveal>
 
       <div class="ebot-precio-grid">
@@ -314,7 +314,7 @@ const mensajes: Record<string, [string, string]> = {
               <h3>Lo que nos pagas a nosotros</h3>
               <p class="ebot-precio-desc">
                 Una sola vez, por montarlo y dejarlo funcionando en tu cuenta. No hay cuota de
-                plataforma, ni límite de mensajes, ni un precio que suba el año que viene.
+                plataforma, ni un tope de mensajes puesto por nosotros, ni un precio que suba el año que viene.
               </p>
               <ul class="ebot-check">
                 {ebotIncluye.map((item) => <li>{item}</li>)}
@@ -334,8 +334,8 @@ const mensajes: Record<string, [string, string]> = {
           <Reveal>
             <h3 class="ebot-sub">Lo que pagas por tu cuenta, cada mes</h3>
             <p class="ebot-costos-intro">
-              Estas dos no pasan por nosotros: las contratas tú, a tu nombre. Son aproximadas y para
-              un negocio normal; el panel te enseña el gasto al día.
+              Estas no pasan por nosotros: las contratas tú, a tu nombre. Lo que depende de tus
+              mensajes lo calculamos contigo antes de que compres; el panel te enseña el gasto al día.
             </p>
           </Reveal>
           <div class="ebot-costo-grid">

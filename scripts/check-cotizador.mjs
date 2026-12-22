@@ -35,7 +35,7 @@
  *   H. Desde el resultado se puede corregir una respuesta sin perder las otras.
  *   I. El paso 2 no ofrece tamaños que el paso 1 ya descartó, y dice por qué —
  *      "Vender en línea" + "Una sola página · Desde $295" acababa cobrando
- *      $1,200, y la etiqueta lo había prometido más barato.
+ *      $1,800, y la etiqueta lo había prometido más barato.
  *   J. El paso 4 no deja pedir un plazo que el plan no puede cumplir, y traduce
  *      el plazo a fechas de calendario.
  *   K. La rama de auditoría (quien ya tiene sitio) cotiza, sigue siendo de
@@ -603,7 +603,7 @@ async function checkSalidas(browser, base) {
  * la función desactivada.
  *
  * Este es el bache que abrió el trabajo: se podía elegir "Vender en línea" y
- * después "Una sola página · Desde $295", y acabar pagando $1,200. El motor
+ * después "Una sola página · Desde $295", y acabar pagando $1,800. El motor
  * siempre acertó el plan; era la etiqueta la que anunciaba un precio imposible.
  */
 const NO_ALCANZAN = {

@@ -51,7 +51,7 @@ export const plans: Plan[] = [
   {
     slug: 'commerce',
     name: 'PanaClaw Commerce',
-    price: '$1,200',
+    price: '$1,800',
     delivery: 'Entrega 15–20 días',
     desc: 'Todo lo de Corporate, más tu catálogo, tu carrito y el cobro en línea. Pensado para el negocio panameño que quiere vender sin depender de las redes.',
     features: [
