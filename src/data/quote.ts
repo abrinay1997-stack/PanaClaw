@@ -152,7 +152,7 @@ export const steps: QuoteStep[] = [
     id: 'alcance',
     rama: 'web',
     question: '¿De qué tamaño?',
-    help: 'Si dudas entre dos, elige el más pequeño: ampliar después cuesta lo mismo.',
+    help: 'Si dudas entre dos, elige el más pequeño: se puede ampliar después, y te decimos el costo antes.',
     multiple: false,
     options: [
       { value: 'una', label: 'Una sola página', hint: '4–5 secciones. Para un evento o una campaña.', requiresPlan: 'start' },

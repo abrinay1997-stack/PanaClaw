@@ -44,7 +44,7 @@ Commerce además suma catálogo, carrito y cobro en línea —con Yappy, tarjeta
 
 Comprar de más es pagar un Corporate cuando lo único que necesitabas era una página para un evento del mes que viene. Comprar de menos es meter seis servicios distintos a la fuerza en una sola landing que ya no se lee de corrido.
 
-Si te preocupa quedarte corto con el plan más chico: ampliar después cuesta lo mismo que haberlo hecho grande desde el principio, así que no pierdes nada por empezar por lo básico. Lo que sí conviene tener claro antes de pagar es si vas a necesitar editar contenido tú mismo — esa es la pregunta que decide entre Launch y Corporate, no el precio.
+Si te preocupa quedarte corto con el plan más chico: se puede ampliar después. Te decimos cuánto cuesta antes de hacerlo, y lo que ya tienes sigue siendo tuyo. Lo que sí conviene tener claro antes de pagar es si vas a necesitar editar contenido tú mismo — esa es la pregunta que decide entre Launch y Corporate, no el precio.
 
 ## Cómo lo resolvemos en PanaClaw
 

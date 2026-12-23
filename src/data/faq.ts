@@ -44,7 +44,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: 'No tengo página. ¿Por dónde empiezo?',
-        a: 'Por el plan más pequeño. El Start ($295) sale en 72 horas y ya te sirve para tener a dónde mandar a la gente en vez de a un perfil de Instagram. Ampliar después cuesta lo mismo que haberlo hecho grande desde el principio, así que no pierdes nada por empezar por lo básico.',
+        a: 'Por el plan más pequeño. El Start ($295) sale en 72 horas y ya te sirve para tener a dónde mandar a la gente en vez de a un perfil de Instagram. Si más adelante necesitas más, se puede ampliar: te decimos cuánto cuesta antes de hacerlo, y lo que ya tienes sigue siendo tuyo.',
       },
       {
         q: 'Ya tengo una web, pero va mal. ¿Qué hago?',
