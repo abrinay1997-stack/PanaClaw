@@ -8,6 +8,7 @@ import SceneBg from '../components/SceneBg.astro';
 import { site, waLink } from '../data/site';
 import { plans } from '../data/plans';
 import { ebot } from '../data/ebot';
+import { sistema } from '../data/sistema';
 import { seguridad, revision } from '../data/seguridad';
 import { services } from '../data/services';
 import { projects } from '../data/projects';
@@ -174,6 +175,14 @@ const pruebas = ['Menos de un segundo', 'Sin complementos que se rompan', '72 ho
       <div class="ademas">
         <span class="ademas-rotulo">Y además</span>
         <Reveal>
+          <a class="ademas-fila" href={routes.sistema}>
+            <span class="ademas-nombre">{sistema.name.replace('PanaClaw ', '')}</span>
+            <span class="ademas-precio">{sistema.price}</span>
+            <span class="ademas-texto">{sistema.tagline}</span>
+            <span class="ademas-go" aria-hidden="true">→</span>
+          </a>
+        </Reveal>
+        <Reveal delay={0.08}>
           <a class="ademas-fila" href={routes.ebot}>
             <span class="ademas-nombre">{ebot.name}</span>
             <span class="ademas-precio">{ebot.price}</span>
@@ -181,7 +190,7 @@ const pruebas = ['Menos de un segundo', 'Sin complementos que se rompan', '72 ho
             <span class="ademas-go" aria-hidden="true">→</span>
           </a>
         </Reveal>
-        <Reveal delay={0.08}>
+        <Reveal delay={0.16}>
           <a class="ademas-fila" href={routes.seguridad}>
             <span class="ademas-nombre">{seguridad.name}</span>
             <span class="ademas-precio">Desde {revision.price.split('–')[0]}</span>

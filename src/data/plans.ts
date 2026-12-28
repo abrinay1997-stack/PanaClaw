@@ -1,4 +1,5 @@
 import { ebot } from './ebot';
+import { sistema } from './sistema';
 import { securityPlans, precioCompleto } from './seguridad';
 
 export interface Plan {
@@ -112,6 +113,7 @@ export const planOptions: PlanOption[] = [
   // formulario. Su precio se importa de `ebot.ts` en vez de escribirse: si algún
   // día sube, el desplegable no puede quedarse anunciando la cifra vieja.
   { value: ebot.slug, label: `${ebot.name} — ${ebot.price}` },
+  { value: sistema.slug, label: `${sistema.name} — ${sistema.price}` },
   // Los tres de seguridad entran uno a uno y no como una sola entrada genérica:
   // son tres compromisos distintos (una revisión que se paga y se acaba, y dos
   // mensualidades), y saber cuál pulsó la persona es la mitad de la respuesta.

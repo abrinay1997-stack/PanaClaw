@@ -101,6 +101,20 @@ export const ebotVisual: Visual = {
 };
 
 /**
+ * /sistema — la escena del hero de PanaClaw Sistema Comercio.
+ *
+ * Reutiliza la retícula de servidores: habla de un sistema que sigue en pie
+ * cuando el local cierra, no de una página que se mira. Encuadre a la derecha
+ * para dejar carril al titular.
+ */
+export const sistemaVisual: Visual = {
+  src: webGrid,
+  alt: 'Retícula infinita de servidores encendidos en rojo, perdiéndose en el horizonte.',
+  focus: '70% 55%',
+  dim: 0.48,
+};
+
+/**
  * /seguridad — la escena del hero de los planes de protección.
  *
  * Es la misma imagen del pilar 02 de `/servicios` («Que no se caiga ni te lo

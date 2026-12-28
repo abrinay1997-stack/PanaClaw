@@ -480,6 +480,11 @@ export function destinoDe(f: Pick<KbFact, 'id' | 'topic'>): Accion | null {
   if (id === 'ebot-costos') return { t: 'Ver el precio de eBot', href: '/ebot/#precio' };
   if (id.startsWith('ebot-faq')) return { t: 'Preguntas sobre eBot', href: '/ebot/#preguntas' };
   if (id.startsWith('ebot')) return { t: 'Conocer eBot', href: '/ebot/' };
+  if (id === 'sistema-precio' || id === 'sistema-care') return { t: 'Ver el precio del sistema', href: '/sistema/#precio' };
+  if (id === 'sistema-diagnostico') return { t: 'Ver el diagnóstico', href: '/sistema/#diagnostico' };
+  if (id.startsWith('sistema-faq')) return { t: 'Preguntas sobre el sistema', href: '/sistema/#preguntas' };
+  if (id === 'sistema-incluye') return { t: 'Qué incluye el sistema', href: '/sistema/#incluye' };
+  if (id.startsWith('sistema')) return { t: 'Ver Sistema Comercio', href: '/sistema/' };
   if (id.startsWith('seguridad-faq')) return { t: 'Preguntas sobre Seguridad', href: '/seguridad/#preguntas' };
   if (id.startsWith('seguridad-vs-')) return { t: 'Comparar opciones', href: '/seguridad/#comparativa' };
   if (id.startsWith('seguridad')) return { t: 'Ver Seguridad', href: '/seguridad/' };

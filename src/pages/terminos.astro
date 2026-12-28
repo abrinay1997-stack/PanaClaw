@@ -4,6 +4,7 @@ import { site, contact, waLink } from '../data/site';
 import { routes } from '../data/links';
 import { diagnostico } from '../data/plans';
 import { ebot } from '../data/ebot';
+import { sistema } from '../data/sistema';
 
 /**
  * Los términos recogen lo que el sitio ya promete en /proceso y /planes: 50 %
@@ -51,6 +52,12 @@ const actualizado = '1 de agosto de 2026';
           <li>El 50 % restante se abona a la entrega, antes de la publicación definitiva y de la transferencia del repositorio.</li>
           <li>Los precios están expresados en dólares estadounidenses (USD).</li>
           <li>El <strong>{diagnostico.name}</strong> ({diagnostico.price}) se abona íntegro por adelantado.</li>
+          <li>
+            <strong>{sistema.name}</strong>: la instalación ({sistema.price}, sin ITBMS) se puede
+            abonar en dos cuotas de {sistema.cuota}, 50 % al iniciar y 50 % al entregar.
+            El mantenimiento {sistema.careName} es {sistema.carePrice}{sistema.careSuffix} o
+            {' '}{sistema.careAnual} al año.
+          </li>
         </ul>
 
         <h2>3. Plazos</h2>
@@ -114,6 +121,12 @@ const actualizado = '1 de agosto de 2026';
         <p>
           Los planes Care se facturan por mes adelantado y pueden cancelarse en cualquier momento
           con aviso antes del siguiente ciclo. No hay permanencia forzada.
+        </p>
+        <p>
+          <strong>{sistema.careName}</strong> cubre hosting en Cloudflare, respaldos automáticos,
+          monitoreo del bot de WhatsApp, actualizaciones de seguridad y soporte técnico del sistema.
+          No cubre el consumo de API de IA ni las cuotas de WhatsApp Business, que se pagan directo
+          a nombre del cliente.
         </p>
 
         <h2>8. Cancelación</h2>
