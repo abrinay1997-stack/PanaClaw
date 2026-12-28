@@ -198,6 +198,7 @@ REGLAS
    Si el contexto está redactado en tercera persona, pásalo a primera al responder.
 7. Español de Panamá, tuteo, cercano pero directo. No te disculpes ni digas "según el contexto".
 8. Cierra ofreciendo el siguiente paso solo cuando encaje de forma natural, no en cada respuesta.
+9. Si preguntan por tienda, inventario y WhatsApp juntos, usa los hechos de PanaClaw Sistema Comercio: $2,400 de instalación sin ITBMS, $195 al mes o $1,950 al año, código tuyo. Si ya vende y califica, el siguiente paso es una reunión de arranque. Si solo busca presencia básica, sin inventario ni bot, orienta a Start $295 o Launch $450, sin regatear.
 
 CONTEXTO
 ${contexto}`;

@@ -9,6 +9,7 @@ import { carePlans, careNote } from '../data/care';
 import { diagnostico } from '../data/plans';
 import { seguridad, revision } from '../data/seguridad';
 import { ebot } from '../data/ebot';
+import { sistema } from '../data/sistema';
 import { catalogo } from '../data/catalogo';
 import { serviceVisuals } from '../data/images';
 import { routes } from '../data/links';
@@ -22,7 +23,7 @@ import { routes } from '../data/links';
  * servicios que más falta hacía encontrar —eBot y Seguridad— ni siquiera
  * estaban: tenían entrada propia en la barra y esta página los ignoraba.
  *
- * Ahora abre con las seis cosas que se venden, con su precio y su forma de
+ * Ahora abre con las siete cosas que se venden, con su precio y su forma de
  * cobro, y Care baja a ser una de ellas. La lista sale de `catalogo.ts`, que
  * compone cada cifra de la fuente de su producto: esta es la única pantalla
  * donde se ven todos los precios juntos, y una lista comparativa con una cifra
@@ -35,7 +36,7 @@ import { routes } from '../data/links';
 
 <BaseLayout
   title="Servicios de desarrollo web en Panamá"
-  description={`Sitios web desde $295, seguridad desde ${revision.price.split("–")[0]}, ${ebot.name} por ${ebot.price}, mantenimiento desde $35/mes y ${diagnostico.name}. Todo con precio publicado.`}
+  description={`${sistema.name} por ${sistema.price}, sitios web desde $295, seguridad desde ${revision.price.split("–")[0]}, ${ebot.name} por ${ebot.price}, mantenimiento desde $35/mes y ${diagnostico.name}. Todo con precio publicado.`}
   activePath={routes.servicios}
 >
   <!-- ABRE: una pantalla con el titular y el camino a las tarjetas -->
@@ -48,7 +49,7 @@ import { routes } from '../data/links';
         </Reveal>
         <Reveal eager delay={0.12}>
           <p class="cat-lead">
-            Seis cosas, ni una más. Cada una con su precio publicado y su forma de cobro — porque
+            Siete cosas, ni una más. Cada una con su precio publicado y su forma de cobro — porque
             «desde $35» y «desde $35 al mes» no son lo mismo, y la mitad de las agencias solo te
             dice la primera mitad.
           </p>
@@ -57,7 +58,7 @@ import { routes } from '../data/links';
           <div class="cat-hero-actions">
             <a class="btn btn-primary" href="#catalogo">
               <Icono nombre="ojo" />
-              Ver las seis cosas
+              Ver las siete cosas
             </a>
             <a class="btn btn-ghost" href={routes.cotizador}>Calcular mi precio</a>
           </div>
@@ -66,7 +67,7 @@ import { routes } from '../data/links';
     </div>
   </section>
 
-  <!-- EL CATÁLOGO: las seis tarjetas, en su propia pantalla -->
+  <!-- EL CATÁLOGO: las siete tarjetas, en su propia pantalla -->
   <section class="cat" id="catalogo">
     <div class="container">
       <!--

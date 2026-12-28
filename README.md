@@ -113,6 +113,7 @@ contacto y a lo que responde el chat. Es la regla 2 y la más importante.
 | `site.ts` | Nombre, tagline, descripción, WhatsApp, horario |
 | `plans.ts` | Los cuatro planes de sitio web + el diagnóstico |
 | `ebot.ts` | eBot: precio, canales, panel, costos externos del cliente |
+| `sistema.ts` | PanaClaw Sistema Comercio: instalación, Care Sistema, diagnóstico y exclusiones |
 | `seguridad.ts` | Los tres planes de ciberseguridad, comparativa y exclusiones |
 | `modules.ts` | Capacidades adicionales que se suman a un plan |
 | `care.ts` | Planes de mantenimiento |

@@ -58,6 +58,15 @@ export const faqGroups: FaqGroup[] = [
         q: '¿Qué pasa si mi negocio es raro y no encaja en ningún plan?',
         a: 'Escríbenos y lo miramos. Los planes cubren la mayoría de los casos, pero cuando algo no encaja se cotiza a medida. Nunca vamos a meterte en un plan que no te sirve solo porque exista.',
       },
+      {
+        q: 'Vendo por WhatsApp y el inventario se me pierde. ¿Qué me sirve?',
+        a: 'PanaClaw Sistema Comercio. Instala tu tienda, tu inventario y tus ventas por WhatsApp en un solo sistema, y el código queda tuyo. La instalación cuesta $2,400 sin ITBMS. El mantenimiento es $195 al mes o $1,950 al año. Si solo buscas presencia básica, sin inventario ni bot, el camino es Start ($295) o Launch ($450).',
+        alias: [
+          'quiero un sistema para mi tienda',
+          'inventario y whatsapp',
+          'vendo por whatsapp y pierdo pedidos',
+        ],
+      },
     ],
   },
   {

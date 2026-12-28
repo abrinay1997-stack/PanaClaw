@@ -23,6 +23,14 @@ import {
   protegida,
 } from '../data/seguridad';
 import { carePlans, careNote } from '../data/care';
+import {
+  sistema,
+  sistemaIncluye,
+  sistemaNoIncluye,
+  sistemaPrueba,
+  sistemaDiagnostico,
+  sistemaFaq,
+} from '../data/sistema';
 import { faqGroups } from '../data/faq';
 import { services, procesoSteps } from '../data/services';
 import { projects } from '../data/projects';
@@ -79,6 +87,7 @@ const PAGINA_POR_TEMA: Record<string, string> = {
   planes: 'planes/',
   capacidades: 'planes/',
   ebot: 'ebot/',
+  sistema: 'sistema/',
   seguridad: 'seguridad/',
   mantenimiento: 'servicios/',
   servicios: 'servicios/',
@@ -263,6 +272,126 @@ export const GET: APIRoute = ({ site: origen }) => {
       modules.map((m) => `${m.name} (${m.price})`).join(', ') +
       '. Puedes empezar con una y sumar el resto más adelante.',
   });
+
+  /* ---------------- Sistema Comercio ---------------- */
+
+  const sistemaIntencion = [
+    'sistema comercio',
+    'panaclaw sistema comercio',
+    'sistema completo',
+    'tienda inventario y whatsapp',
+    'quiero un sistema para mi comercio',
+    'inventario en tiempo real',
+    'caja y facturacion',
+    'vendo por whatsapp y pierdo ventas',
+    'anoto pedidos en hojas',
+    'sistema que cobra y descuenta inventario',
+  ];
+
+  add({
+    id: 'sistema-que-es',
+    topic: 'sistema',
+    q: [
+      ...sistemaIntencion,
+      'que es sistema comercio',
+      'que es el sistema comercio',
+      'que es panaclaw sistema comercio',
+    ],
+    text: `${sistema.name}. ${sistema.tagline}`,
+  });
+
+  add({
+    id: 'sistema-precio',
+    topic: 'sistema',
+    q: [
+      `cuanto cuesta ${sistema.name}`,
+      'cuanto cuesta el sistema',
+      'precio del sistema',
+      'instalacion del sistema',
+      'care sistema',
+      '195 al mes',
+      '2400',
+    ],
+    text:
+      `${sistema.name} cuesta ${sistema.price} de instalación, sin ITBMS. Cuotas de ${sistema.cuota}. Care ${sistema.carePrice}/mes o ${sistema.careAnual}/año.`,
+  });
+
+  add({
+    id: 'sistema-care',
+    topic: 'sistema',
+    q: [
+      'que incluye care sistema',
+      'care sistema que cubre',
+      '195 al mes que incluye',
+    ],
+    text:
+      `${sistema.careName} cuesta ${sistema.carePrice}${sistema.careSuffix} o ${sistema.careAnual} al año, con dos meses gratis. ` +
+      `Cubre hosting en Cloudflare, respaldos automáticos, monitoreo del bot de WhatsApp, actualizaciones de seguridad y soporte técnico.`,
+  });
+
+  add({
+    id: 'sistema-incluye',
+    topic: 'sistema',
+    q: [
+      `que incluye ${sistema.name}`,
+      'que incluye el sistema',
+      'que no incluye el sistema',
+      '39 modulos',
+      'yappy y tilopay',
+      'el sistema incluye pauta',
+      'el sistema incluye fotos',
+      'api de ia del sistema',
+    ],
+    text:
+      `Qué incluye ${sistema.name}: ${sistemaIncluye.join(' ')} ` +
+      `No incluye: ${sistemaNoIncluye.join(' ')}`,
+  });
+
+  add({
+    id: 'sistema-prueba',
+    topic: 'sistema',
+    q: [
+      'quien usa el sistema comercio',
+      'casos del sistema',
+      'comercios que ya operan',
+      'odoo 19',
+    ],
+    text: sistemaPrueba,
+  });
+
+  add({
+    id: 'sistema-diagnostico',
+    topic: 'sistema',
+    q: [
+      'diagnostico del sistema comercio',
+      'preguntas para calificar el sistema',
+      'me sirve el sistema comercio',
+      'como se si el sistema es para mi',
+    ],
+    text:
+      `Diagnóstico de ${sistema.name}, cinco preguntas: ${sistemaDiagnostico.join(' ')} ` +
+      `Si ya vende y califica, el siguiente paso es una reunión de arranque. ` +
+      `Si busca solo presencia básica, sin inventario ni bot, se orienta a PanaClaw Start ($295) o PanaClaw Launch ($450), sin regatear.`,
+  });
+
+  add({
+    id: 'sistema-vs-planes',
+    topic: 'sistema',
+    q: [
+      'sistema o commerce',
+      'diferencia entre commerce y sistema comercio',
+      'quiero solo una pagina',
+      'solo presencia basica',
+    ],
+    text:
+      `${sistema.name} (${sistema.price} de instalación y ${sistema.carePrice}${sistema.careSuffix}) es el sistema completo: tienda, inventario, caja y bot de WhatsApp. ` +
+      `PanaClaw Commerce ($1,800) es una tienda en línea. ` +
+      `Si solo busca presencia básica, sin inventario ni bot, el camino es PanaClaw Start ($295) o PanaClaw Launch ($450). El precio publicado no se regatea.`,
+  });
+
+  for (const [i, item] of sistemaFaq.entries()) {
+    add({ id: `sistema-faq-${i}`, topic: 'sistema', q: [item.q], text: item.a });
+  }
 
   /* ---------------- eBot ---------------- */
 
@@ -840,6 +969,10 @@ export const GET: APIRoute = ({ site: origen }) => {
     ...plans.map((p) => p.price),
     diagnostico.price,
     ebot.price,
+    sistema.price,
+    sistema.cuota,
+    sistema.carePrice,
+    sistema.careAnual,
     // Los gastos mensuales de eBot no los cobramos nosotros, pero el bot
     // los dice igual — y si no están en la lista blanca, la respuesta correcta
     // se bloquea como si fuera inventada. Los que van sin cifra («Según tus

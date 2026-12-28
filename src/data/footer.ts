@@ -22,6 +22,7 @@ export const footerColumns: FooterColumn[] = [
   {
     title: 'Servicios',
     links: [
+      { label: 'Sistema Comercio', href: routes.sistema },
       { label: 'eBot — agente de IA', href: routes.ebot },
       { label: 'Auditoría de Seguridad', href: routes.seguridad },
       { label: 'Mantenimiento (Care)', href: anchor(routes.servicios, '#care') },

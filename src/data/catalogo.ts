@@ -1,8 +1,8 @@
 /**
  * El catálogo: todo lo que se vende, en una sola lista.
  *
- * POR QUÉ EXISTE. El sitio llegó a vender seis cosas distintas repartidas en
- * cinco páginas —planes, capacidades, eBot, seguridad, Care y el diagnóstico— y
+ * POR QUÉ EXISTE. El sitio llegó a vender varias cosas distintas repartidas en
+ * varias páginas —sistema, planes, capacidades, eBot, seguridad, Care y el diagnóstico— y
  * no había ni una pantalla donde se vieran juntas. Quien quería comparar tenía
  * que recorrer cinco URLs y acordarse; quien no sabía que existían, no las
  * encontraba nunca. Esto es la puerta: qué es cada cosa, para quién es, cuánto
@@ -23,6 +23,7 @@
 import { plans, diagnostico } from './plans';
 import { modules } from './modules';
 import { ebot } from './ebot';
+import { sistema } from './sistema';
 import { revision, protegida } from './seguridad';
 import { carePlans } from './care';
 import { routes, anchor } from './links';
@@ -46,6 +47,14 @@ export interface CatalogItem {
 }
 
 export const catalogo: CatalogItem[] = [
+  {
+    name: sistema.name,
+    paraQuien: 'Vendes por WhatsApp y el inventario vive en hojas sueltas',
+    desc: sistema.tagline,
+    price: sistema.price,
+    cobro: `Pago único · ${sistema.careName} ${sistema.carePrice}${sistema.careSuffix}`,
+    href: routes.sistema,
+  },
   {
     name: 'Sitios web',
     paraQuien: 'No tienes sitio, o el que tienes da vergüenza',
