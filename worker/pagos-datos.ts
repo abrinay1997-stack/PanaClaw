@@ -67,6 +67,9 @@ export const serviciosFijos = [
 export const yappy = {
   numero: '6227-2025',
   copia: '62272025',
+  /** Contenido del QR de «Recibir» de Yappy: un código suyo, no un enlace. */
+  qr: 'sa4Ty7/E1ksWLYI7bTD9tAg8iS/vH260GlHFTTlUkywjRmXd7mHExHdc0tS/foJJ',
+  nombre: 'Brian Carvajal',
 } as const;
 
 export const paypal = {
@@ -131,6 +134,7 @@ export const comprobante = {
 export const secretosDePago = [
   yappy.numero,
   yappy.copia,
+  yappy.qr,
   paypal.pagar,
   airtm.pagar,
   binance.pagar,
