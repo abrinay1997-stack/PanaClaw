@@ -187,7 +187,6 @@ h1{font-size:34px;line-height:1.05;font-weight:750;letter-spacing:-.03em;text-wr
 .opcion b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .opcion:has(:checked){background:var(--borde)}
 .opcion:has(:focus-visible){outline:3px solid var(--text);outline-offset:-3px}
-.cobro{position:sticky;bottom:0;padding:12px 0 max(16px,env(safe-area-inset-bottom));background:var(--bg)}
 
 /* ---------- Cripto ---------- */
 .redes{display:flex;gap:8px;margin-bottom:12px}
@@ -214,12 +213,29 @@ ${sel('new')}{animation:vuelve .46s var(--sale) both}
 ::view-transition-old(*.metodo),::view-transition-new(*.metodo){width:100%;height:100%;object-fit:none;overflow:clip}
 ::view-transition-old(*.metodo){animation:apaga .12s both}
 ::view-transition-new(*.metodo):only-child{animation:sube .4s .14s var(--sale) both}
+::view-transition-new(muelle):only-child{animation:sube .4s .1s var(--sale) both}
+::view-transition-old(muelle):only-child{animation:apaga .15s both}
 ::view-transition-old(dentro){animation:apaga .14s both}
 ::view-transition-new(dentro){animation:sube .42s .08s var(--sale) both}
 body.reparte .grupo{animation:vuelve .6s var(--sale) both;animation-delay:calc(var(--i)*60ms)}
 .pin.mal form{animation:tiembla .4s}
 
+/* ---------- Volver, al alcance del pulgar ---------- */
+.volver{display:none}
+.muelle{position:sticky;bottom:0;background:var(--bg)}
+.cobro{padding:12px 0 16px}
 @media (max-width:859px){
+  .muelle{position:fixed;z-index:2;left:0;right:0;bottom:var(--teclado,0px);display:flex;gap:10px;padding:12px 16px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line);view-transition-name:muelle}
+  body[data-grupo=""] .muelle{display:none}
+  .volver{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:60px;padding-bottom:3px;border-radius:20px;background:var(--sup2);box-shadow:inset 0 0 0 1px #3d3d44,inset 0 -4px 0 rgba(0,0,0,.25);font-size:18px;font-weight:700;transition:transform .16s var(--sale)}
+  .volver:active{transform:scale(.97)}
+  .volver svg{width:22px;height:22px;stroke-width:2.4}
+  /* Con «Pagar» a la vista, los dos comparten la barra. */
+  .volver:has(+.cobro:not([hidden])){flex:none;width:122px}
+  .cobro{flex:1;padding:0}
+  .cobro .btn{min-height:60px;padding:0 12px 3px}
+  body:not([data-grupo=""]) .caja{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+  .destino{scroll-margin-bottom:120px}
   body[data-grupo]:not([data-grupo=""]) h1{display:none}
   body[data-grupo]:not([data-grupo=""]) .grupo:not([aria-expanded=true]){display:none}
   .grupo[aria-expanded=true]{margin-top:0;height:90px}
@@ -229,6 +245,9 @@ body.reparte .grupo{animation:vuelve .6s var(--sale) both;animation-delay:calc(v
   body[data-grupo=""] .caja{padding-top:18px}
 }
 @media (max-width:359px){
+  .volver:has(+.cobro:not([hidden])){width:106px;font-size:16px;gap:4px}
+  .cobro .btn{font-size:16px}
+  .cobro .btn>svg{display:none}
   h1{font-size:31px}
   .grupo{padding:24px 14px 0 18px}
   .grupo b{font-size:18px}
@@ -447,8 +466,7 @@ function grupos(): Record<GrupoId, Grupo> {
 <div class="pliegue" id="servicios" inert><div role="radiogroup" aria-label="Servicios PanaClaw">
 ${serviciosFijos.map((s) => opcion(s.nombre, s.precio, s.href, `Pagar ${s.precio}`)).join('\n')}
 </div></div></div>
-</div>
-<div class="cobro" data-cobro-caja hidden><a class="btn" data-cobro href="${escapeHtml(stripeLibre)}" rel="noopener"><span data-cobro-texto>Pagar</span>${ui.flecha}</a></div>`,
+</div>`,
     },
     wallets: {
       nombre: 'Wallets',
@@ -584,6 +602,7 @@ ${mazo}
 </div>
 <div class="dentro">
 ${paneles}
+<div class="muelle"><button class="volver" type="button" data-volver>${ui.atras}Volver</button><div class="cobro" data-cobro-caja hidden><a class="btn" data-cobro href="${escapeHtml(stripeLibre)}" rel="noopener"><span data-cobro-texto>Pagar</span>${ui.flecha}</a></div></div>
 </div>
 </main>
 <script>
@@ -624,26 +643,48 @@ ${paneles}
         if(!d.hidden&&redes.length===1) elegirRed(redes[0]);
       });
     }
+    cobrar();
     if(cambia&&!ancho.matches) scrollTo(0,0);
   }
 
-  var propio=false;
-  function ir(hash,apilar){
+  // Cada paso (mazo, grupo, método) queda en el historial con su número. Así
+  // «Volver», el botón Atrás y el gesto del celular hacen lo mismo: un paso.
+  function paso(){return (history.state&&history.state.paso)||0;}
+  function ir(hash,avanza){
     animar(function(){
-      history[apilar?'pushState':'replaceState'](null,'',hash?'#'+hash:location.pathname);
+      var n=paso();
+      history[avanza?'pushState':'replaceState']({paso:avanza?n+1:n},'',hash?'#'+hash:location.pathname);
       pintar();
     });
   }
   $('[data-abrir]').forEach(function(b){b.addEventListener('click',function(){
     var id=b.getAttribute('data-abrir'), actual=cuerpo.getAttribute('data-grupo');
-    if(actual===id){ if(propio) history.back(); else ir('',false); return; }
-    ir(id,!actual);
-    if(!actual) propio=true;
+    if(actual!==id) ir(id,!actual);
+    else if(paso()) history.go(-paso());
+    else ir('',false);
   });});
   $('[data-metodo]').forEach(function(b){b.addEventListener('click',function(){
-    ir(cuerpo.getAttribute('data-grupo')+'/'+b.getAttribute('data-metodo'),false);
+    var grupo=cuerpo.getAttribute('data-grupo'), destino=grupo+'/'+b.getAttribute('data-metodo');
+    if(b.getAttribute('aria-pressed')==='true') return;
+    ir(destino,location.hash==='#'+grupo);
   });});
-  addEventListener('popstate',function(){propio=!!location.hash;animar(pintar);});
+  document.querySelector('[data-volver]').addEventListener('click',function(){
+    if(paso()) return history.back();
+    // Se llegó directo por enlace: no hay historial, se sube un nivel.
+    var partes=location.hash.slice(1).split('/');
+    ir(partes[1]?partes[0]:'',false);
+  });
+  addEventListener('popstate',function(){animar(pintar);});
+
+  // El teclado del celular tapa lo que está fijo abajo: la barra sube con él.
+  if(window.visualViewport){
+    var vista=visualViewport;
+    var subir=function(){
+      var alto=vista.scale>1.01?0:Math.max(0,innerHeight-vista.height-vista.offsetTop);
+      document.documentElement.style.setProperty('--teclado',alto+'px');
+    };
+    vista.addEventListener('resize',subir);vista.addEventListener('scroll',subir);
+  }
 
   function elegirRed(btn){
     var caja=btn.closest('[data-moneda]');
@@ -670,7 +711,7 @@ ${paneles}
   }
   // «Pagar» aparece solo cuando ya se sabe qué se va a cobrar.
   function cobrar(){
-    var abierto=document.querySelector('[data-acordeon][aria-expanded=true]');
+    var abierto=cuerpo.getAttribute('data-grupo')==='tarjeta'&&document.querySelector('[data-acordeon][aria-expanded=true]');
     var cual=abierto?abierto.getAttribute('data-acordeon'):'', href='', texto='';
     if(cual==='servicios'){
       var r=document.querySelector('[name=servicio]:checked');
