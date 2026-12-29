@@ -20,7 +20,6 @@ import { qrSvg } from './qr.ts';
 
 /** Mismo número que `src/data/site.ts`. */
 const WHATSAPP = '50765310721';
-const WHATSAPP_TEXTO = 'Hola, envío mi comprobante de pago.';
 
 function escapeHtml(valor: string): string {
   return valor
@@ -30,340 +29,620 @@ function escapeHtml(valor: string): string {
     .replace(/"/g, '&quot;');
 }
 
+/** Un color por grupo: la tarjeta, su botón y lo que se elige adentro lo comparten. */
+const GRUPOS = [
+  { id: 'tarjeta', color: '#ff5100', tinta: '#1a0700' },
+  { id: 'wallets', color: '#f5ede3', tinta: '#1b1510' },
+  { id: 'panama', color: '#2f5bff', tinta: '#ffffff' },
+  { id: 'internacional', color: '#74e0b0', tinta: '#04251a' },
+  { id: 'cripto', color: '#b7a0ff', tinta: '#170a3d' },
+] as const;
+type GrupoId = (typeof GRUPOS)[number]['id'];
+
+const estiloGrupo = (g: (typeof GRUPOS)[number]): string =>
+  `--g:${g.color};--gi:${g.tinta};view-transition-name:g-${g.id}`;
+
 function css(): string {
+  const sel = (p: string): string => GRUPOS.map((g) => `::view-transition-${p}(g-${g.id}):only-child`).join(',');
   return `
-:root{--bg:#101114;--text:#f2f3f5;--muted:#9aa0a8;--line:#2a2d33;--accent:#f15a24;--accent-ink:#fff;--field:#181a1f}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:16px/1.4 "Segoe UI",system-ui,-apple-system,sans-serif}
-body{min-height:100svh}
-button,input{font:inherit}
-a{color:inherit}
+:root{--bg:#0f0f11;--sup:#1b1b1f;--sup2:#27272c;--line:#303036;--text:#faf8f6;--muted:#a9a6ab;--g:#ff5100;--gi:#1a0700;--sale:cubic-bezier(.2,.85,.25,1)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:var(--bg)}
+body{margin:0;min-height:100svh;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:left;touch-action:manipulation}
+a{color:inherit;text-decoration:none}
+h1,p{margin:0}
+h1{font-size:34px;line-height:1.05;font-weight:750;letter-spacing:-.03em;text-wrap:balance}
 [hidden]{display:none !important}
-.pin{min-height:100svh;display:grid;place-items:center;padding:24px}
-.pin form{width:min(320px,100%);display:grid;gap:12px}
-.pin label{font-size:15px;font-weight:650;letter-spacing:.08em}
-.pin input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--text);padding:0 12px}
-.pin input:focus{outline:2px solid var(--accent);outline-offset:1px}
-.err{margin:0;color:#ffb4b4;font-size:14px}
-.wrap{width:min(920px,calc(100% - 32px));margin:0 auto;padding:28px 0 40px}
-.menu{display:grid;gap:12px}
-.menu button{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--text);font-size:18px;font-weight:650;text-align:left;cursor:pointer}
-.menu button:hover,.menu button:focus-visible{border-color:#4a4f58}
-.menu .ico{display:flex;align-items:center;gap:6px;min-width:54px}
-.menu img,.menu svg{height:28px;width:auto;max-width:72px;display:block}
-.menu .chip{height:28px;min-width:28px;padding:0 4px}
-.menu .chip svg{height:16px}
-.salir{margin-top:28px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;cursor:pointer;width:100%}
-.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);width:auto}
-.logos{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;overflow-x:auto;margin:0 0 16px}
-.chip{height:40px;min-width:58px;padding:0 8px;border-radius:8px;background:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
-.chip svg{height:20px;width:auto;max-width:64px;display:block}
-.chip.gpay svg{height:18px;max-width:58px}
-.bloque{margin-top:28px}
-.marca{display:flex;align-items:center;gap:12px;margin:0 0 12px}
-.marca img,.marca svg{height:36px;width:auto;max-width:180px;display:block}
-.marca.clara{background:#fff;border-radius:8px;padding:6px 8px;width:fit-content}
-.marca.clara img,.marca.clara svg{height:32px}
-.rows{display:grid}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.k{display:block;font-size:12px;color:var(--muted)}
-.v{display:block;font-size:15px;font-weight:650;word-break:break-all}
-.copy,.copyall,.mini{min-height:34px;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:8px;padding:0 10px;font-size:13px;font-weight:650;cursor:pointer;white-space:nowrap}
-.copyall{border-color:#5a4036;color:#ffb089}
-.copy[data-ok="1"],.copyall[data-ok="1"]{border-color:var(--accent);color:#ffb089}
-.acciones{display:flex;justify-content:flex-end;margin:0 0 8px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.tile{display:grid;gap:6px;padding:10px;border:1px solid var(--line);border-radius:10px}
-.tile strong{font-size:13px;font-weight:650;line-height:1.3}
-.tile span{font-size:16px;font-weight:750}
-.tile a{display:inline-flex;align-items:center;justify-content:center;min-height:34px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-size:13px;font-weight:700}
-.paso{margin-top:18px}
-.paso p{margin:0 0 8px;color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.04em}
-.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.pick{min-height:56px;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:10px;display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;text-align:left}
-.pick[aria-pressed=true]{border-color:var(--accent)}
-.pick svg,.pick img{width:26px;height:26px;flex:none}
-.warn{margin:0 0 8px;color:#e7c7b4;font-size:14px}
-.resumen{margin:0 0 10px;font-weight:650}
-.qr{width:168px;height:168px;background:#fff;border-radius:8px;padding:6px;margin-top:12px}
-.recibo{display:flex;gap:8px;margin-top:28px}
-.recibo a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:13px;font-weight:650}
-.recibo svg{width:16px;height:16px}
-.volver{margin-top:18px}
-@media (min-width:760px){
-  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .picks{grid-template-columns:repeat(3,minmax(0,1fr))}
+:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.marca{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.marca svg{width:30px;height:30px;fill:#ff5100}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;padding:0 22px;border-radius:18px;background:var(--g);color:var(--gi);font-weight:700;font-size:18px;text-align:center;transition:transform .16s var(--sale)}
+.btn:active,.metodo:active,.red:active,.grupo:active{transform:scale(.97)}
+
+/* ---------- PIN ---------- */
+.pin{min-height:100svh;display:grid;place-content:center;justify-items:center;gap:36px;padding:24px 24px 190px}
+.pin .marca{font-size:20px}
+.pin .marca svg{width:38px;height:38px}
+.pin form{width:min(340px,calc(100vw - 48px));display:grid;gap:14px}
+.pin label{font-size:18px;font-weight:600;text-align:center}
+.pin input{width:100%;height:68px;border:2px solid var(--line);border-radius:18px;background:var(--sup);text-align:center;font-size:28px;letter-spacing:.3em;text-indent:.3em;transition:border-color .2s}
+.pin input:focus{outline:none;border-color:var(--g)}
+.pin input[aria-invalid]{border-color:#ff8f8f}
+.err{color:#ffaaaa;font-size:15px;text-align:center}
+.aviso{max-width:340px;text-align:center;display:grid;gap:10px}
+.aviso h1{font-size:26px}
+.aviso p{color:var(--muted)}
+.asoma{position:fixed;left:50%;bottom:0;width:min(480px,calc(100vw - 32px));height:150px;transform:translateX(-50%);overflow:hidden;pointer-events:none}
+.asoma i{position:absolute;left:0;right:0;height:148px;border-radius:26px;background:var(--g);box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+
+/* ---------- Mazo ---------- */
+.tope{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:16px 20px}
+.tope button{min-height:44px;padding:0 4px;color:var(--muted);font-size:15px}
+.caja{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
+.caja h1{padding:0 4px;margin-bottom:26px}
+.grupo{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;width:100%;height:148px;padding:24px 20px 0 22px;border-radius:26px;background:var(--g);color:var(--gi);overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.18);transition:transform .28s var(--sale),filter .28s}
+.grupo+.grupo{margin-top:-46px}
+.grupo b{display:flex;align-items:center;min-height:42px;font-size:20px;line-height:1.15;font-weight:700;letter-spacing:-.02em}
+.grupo b svg{width:22px;height:22px;margin-left:-6px;margin-right:6px;flex:none;display:none}
+.grupo .garra{position:absolute;right:-34px;top:-6px;width:210px;height:172px;fill:currentColor;opacity:.09}
+.pila{position:relative;display:flex;gap:5px;flex:none}
+.logo{width:42px;height:42px;border-radius:13px;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none}
+.pila .logo{width:38px;height:38px;border-radius:11px;margin-top:2px}
+.logo svg{width:28px;height:28px;display:block}
+.logo img{display:block;width:100%;height:100%;object-fit:cover}
+.logo.ancho svg{width:34px;height:auto}
+.logo.lleno,.pila .logo.lleno,.metodos .logo.lleno{border-radius:50%;background:none}
+.logo.lleno svg{width:100%;height:100%}
+.logo.sol,.metodos .logo.sol{border-radius:50%;background:#000}
+.metodo .logo.sol svg{width:54%;height:54%}
+.logo.bg img{height:28px;width:28px;object-position:left}
+.logo.izq img{object-position:left}
+
+/* ---------- Grupo abierto ---------- */
+.dentro{padding-top:14px}
+.metodos{display:grid;gap:10px}
+.metodo{display:flex;align-items:center;gap:16px;width:100%;min-height:84px;padding:14px 18px;border-radius:22px;background:var(--sup);box-shadow:inset 0 0 0 1px var(--line);transition:transform .16s var(--sale),background .2s}
+.metodo .logo{width:52px;height:52px;border-radius:15px}
+.metodo .logo svg{width:34px;height:34px}
+.metodo .logo.ancho svg{width:42px;height:auto}
+.metodo .logo.lleno svg{width:100%;height:100%}
+.metodo .logo.bg img{width:36px;height:36px}
+.metodo b{font-size:19px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.metodo i{margin-left:auto;font-style:normal;color:var(--muted);font-size:15px;white-space:nowrap}
+.metodo>svg{width:20px;height:20px;color:var(--muted);flex:none}
+.metodos[data-elegido]{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+[data-elegido] .metodo{flex-direction:column;justify-content:center;gap:8px;min-height:98px;padding:12px 4px;text-align:center}
+[data-elegido] .metodo .logo{width:44px;height:44px;border-radius:13px}
+[data-elegido] .metodo b{font-size:13.5px;line-height:1.15;white-space:normal}
+[data-elegido] .metodo i,[data-elegido] .metodo>svg{display:none}
+.metodo[aria-pressed=true]{background:var(--sup2);box-shadow:inset 0 0 0 2px var(--g)}
+.metodos[style*="--n:1;"] .metodo{flex-direction:row;min-height:76px;gap:14px;justify-content:flex-start;padding:12px 18px}
+.metodos[style*="--n:1;"] .metodo b{font-size:19px}
+.detalle{padding-top:14px}
+
+.datos{border-radius:22px;background:var(--sup);overflow:hidden;margin-bottom:12px;box-shadow:inset 0 0 0 1px var(--line)}
+.dato{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:72px;padding:12px 18px;transition:background .2s}
+.dato+.dato{border-top:1px solid var(--line)}
+.dato:active{background:var(--sup2)}
+.dato:focus-visible,.opcion:focus-within{outline-offset:-3px}
+.dato span span{display:block}
+.dato .k{font-size:14px;color:var(--muted)}
+.dato .v{font-size:18px;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dato .c{flex:none;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;font-weight:600}
+.dato .ico{display:grid;width:40px;height:40px;border-radius:12px;background:var(--sup2);place-items:center;transition:background .2s,color .2s}
+.ico svg{grid-area:1/1;width:20px;height:20px;transition:transform .3s var(--sale),opacity .2s}
+.ico svg+svg{transform:scale(.3);opacity:0;stroke-width:2.6}
+/* «Copiado» ocupa el lugar de la etiqueta: el dato no se mueve. */
+.dato.ok .k{font-size:0}
+.dato.ok .k::after{content:"Copiado";font-size:14px;color:var(--text)}
+.ok .ico{background:var(--g);color:var(--gi)}
+.ok .ico svg{transform:scale(.3);opacity:0}
+.ok .ico svg+svg{transform:none;opacity:1}
+.grande .dato{min-height:116px}
+.grande .v{font-size:38px;line-height:1.1;letter-spacing:-.03em;font-weight:750}
+.nota{color:var(--muted);font-size:15px;margin:0 4px 12px}
+
+.recibo{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.recibo p{flex:1 1 100%;color:var(--muted);font-size:15px;padding:0 4px}
+.recibo a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);font-weight:600}
+.recibo svg{width:20px;height:20px}
+
+/* ---------- Tarjeta ---------- */
+.opcion{display:flex;align-items:center;gap:14px;min-height:58px;padding:9px 18px;cursor:pointer;transition:background .2s}
+.opcion+.opcion{border-top:1px solid var(--line)}
+.opcion input{appearance:none;width:24px;height:24px;margin:0;flex:none;border-radius:50%;box-shadow:inset 0 0 0 2px #5a5960;transition:box-shadow .22s var(--sale);outline:none}
+.opcion input:checked{box-shadow:inset 0 0 0 8px var(--g)}
+.opcion span{flex:1;line-height:1.25}
+.opcion b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.opcion:has(:checked){background:var(--sup2)}
+.opcion:has(:focus-visible){outline:3px solid var(--text);outline-offset:-3px}
+.cobro{position:sticky;bottom:0;padding:12px 0 max(16px,env(safe-area-inset-bottom));background:var(--bg)}
+
+/* ---------- Cripto ---------- */
+.redes{display:flex;gap:8px;margin-bottom:12px}
+.red{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;min-height:56px;padding:0 8px;border-radius:17px;background:var(--sup);box-shadow:inset 0 0 0 1px var(--line);font-weight:650;white-space:nowrap;transition:transform .16s var(--sale)}
+.red svg{width:26px;height:26px;border-radius:50%;flex:none}
+.red[aria-pressed=true]{background:var(--sup2);box-shadow:inset 0 0 0 2px var(--g)}
+.paso{margin:2px 4px 10px;color:var(--muted);font-size:15px}
+.destino{border-radius:22px;background:var(--sup);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;animation:sube .4s var(--sale)}
+.destino .qr{display:block;width:196px;height:196px;margin:20px auto 16px;border-radius:16px}
+.destino .alerta{padding:0 22px 18px;text-align:center;font-size:16px}
+.destino .dato{border-top:1px solid var(--line)}
+
+/* ---------- Movimiento ---------- */
+@keyframes sube{from{opacity:0;transform:translateY(28px)}}
+@keyframes baja{to{opacity:0;transform:translateY(60vh)}}
+@keyframes vuelve{from{opacity:0;transform:translateY(60vh)}}
+@keyframes apaga{to{opacity:0}}
+@keyframes tiembla{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.46s;animation-timing-function:var(--sale)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+${sel('old')}{animation:baja .4s cubic-bezier(.5,0,.8,.4) both}
+${sel('new')}{animation:vuelve .46s var(--sale) both}
+::view-transition-old(*.metodo),::view-transition-new(*.metodo){width:100%;height:100%;object-fit:none;overflow:clip}
+::view-transition-old(*.metodo){animation:apaga .12s both}
+::view-transition-new(*.metodo):only-child{animation:sube .4s .14s var(--sale) both}
+::view-transition-old(dentro){animation:apaga .14s both}
+::view-transition-new(dentro){animation:sube .42s .08s var(--sale) both}
+body.reparte .grupo{animation:vuelve .6s var(--sale) both;animation-delay:calc(var(--i)*60ms)}
+.pin.mal form{animation:tiembla .4s}
+
+@media (max-width:859px){
+  body[data-grupo]:not([data-grupo=""]) h1{display:none}
+  body[data-grupo]:not([data-grupo=""]) .grupo:not([aria-expanded=true]){display:none}
+  .grupo[aria-expanded=true]{margin-top:0;height:90px}
+  .grupo[aria-expanded=true] b svg{display:block}
+  .grupo[aria-expanded=true]:not([data-abrir=tarjeta]) .pila{display:none}
+  .caja{padding-top:6px}
+  body[data-grupo=""] .caja{padding-top:18px}
 }
-@media (max-width:420px){
-  .logos{flex-wrap:wrap}
+@media (max-width:359px){
+  h1{font-size:31px}
+  .grupo{padding:24px 14px 0 18px}
+  .grupo b{font-size:18px}
+  .pila .logo{width:32px;height:32px}
+  .pila .logo svg{width:24px;height:24px}
+  .pila .logo.lleno svg{width:100%;height:100%}
+  [data-elegido] .metodo .logo{width:38px;height:38px}
+  .grande .v{font-size:31px}
+  .metodo i{display:none}
+  .metodo>svg{margin-left:auto}
+  .red{gap:5px;padding:0 4px;font-size:13px}
+  .red svg{width:22px;height:22px}
+}
+@media (min-width:860px){
+  .tope{padding:28px 32px}
+  .caja{padding:24px 32px 72px}
+  .caja h1{font-size:44px;white-space:nowrap}
+  .mazo{width:460px}
+  body[data-grupo=""] .mazo{margin:0 auto}
+  body[data-grupo=""] h1{text-align:center}
+  body:not([data-grupo=""]) .caja{display:grid;grid-template-columns:420px minmax(0,1fr);gap:64px;align-items:start}
+  body:not([data-grupo=""]) .mazo{width:auto;position:sticky;top:24px}
+  body:not([data-grupo=""]) h1{font-size:38px}
+  body:not([data-grupo=""]) .grupo:not([aria-expanded=true]){filter:brightness(.42) saturate(.8)}
+  .grupo[aria-expanded=true]{transform:translateX(20px)}
+  .dentro{padding-top:66px;max-width:520px}
+}
+@media (hover:hover){
+  .btn:hover{filter:brightness(1.08)}
+  .tope button:hover{color:var(--text)}
+  .metodo:hover,.dato:hover,.opcion:hover,.red:hover,.recibo a:hover{background:var(--sup2)}
+  body[data-grupo=""] .grupo:hover{transform:translateY(-10px)}
+  body:not([data-grupo=""]) .grupo:not([aria-expanded=true]):hover{filter:brightness(.8)}
+}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  *,::before,::after{animation:none !important;transition:none !important}
 }
 `.trim();
 }
 
-function shell(titulo: string, cuerpo: string): string {
+const trazo = (d: string): string =>
+  `<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+
+const ui = {
+  sigue: trazo('<path d="m9 5 7 7-7 7"/>'),
+  atras: trazo('<path d="m15 5-7 7 7 7"/>'),
+  copiar: trazo('<rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.500V6A2.5 2.5 0 0 0 13 3.500H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.500h2.5"/>'),
+  listo: trazo('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+  correo: trazo('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>'),
+};
+
+/** Trazado limpio de `brand-assets/logo-original.png`. */
+const marca = `<svg aria-hidden="true" focusable="false" viewBox="0 140 1408 1150"><path d="M358 371 454 466 211 710 456 951 360 1049 17 710ZM821 187 635 570 378 865C420 720 463 640 460 553ZM1047 163 820 643 694 815 672 873 340 1270 582 754 706 583 725 531ZM1012 551C965 710 925 780 932 849L597 1220 759 842ZM1027 373 1091 435 995 530 933 468ZM1115 458 1374 712 1037 1055 937 955 1178 712 1019 555Z"/></svg>`;
+
+/**
+ * Los logos con degradado usan `id`. Si el mismo logo sale dos veces y la
+ * primera copia está oculta, la segunda pierde el color. Cada copia lleva sus
+ * propios `id`.
+ */
+let copias = 0;
+function unico(svg: string): string {
+  const n = ++copias;
+  return svg.replace(/id="([^"]+)"/g, `id="$1-${n}"`).replace(/url\(#([^)]+)\)/g, `url(#$1-${n})`);
+}
+
+/** Solo el símbolo de Yappy, sin la palabra. */
+const yappyMarca = logos.yappy.replace('width="300" height="75" viewBox="0 0 300 75"', 'viewBox="0 0 129 75"');
+
+function shell(titulo: string, cuerpo: string, attrs = ''): string {
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(titulo)}</title>
-<meta name="theme-color" content="#101114">
+<meta name="theme-color" content="#0f0f11">
 <meta name="color-scheme" content="dark">
 <style>${css()}</style>
+<script>addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentElement.setAttribute('data-vt','');});</script>
 </head>
-<body>
+<body${attrs}>
 ${cuerpo}
 </body>
 </html>`;
 }
 
-function botonCopiar(valor: string, id: string): string {
-  return `<button class="copy" type="button" data-copy="${escapeHtml(valor)}" data-id="${escapeHtml(id)}">Copiar</button>`;
+/** Toda la fila copia: en el celular es más fácil que acertar a un botón chico. */
+function dato(etiqueta: string, valor: string, copia: string = valor): string {
+  return `<button class="dato" type="button" data-copy="${escapeHtml(copia)}"><span><span class="k">${escapeHtml(etiqueta)}</span><span class="v">${escapeHtml(valor)}</span></span><span class="c"><span class="sr" data-estado>Copiar</span><span class="ico">${ui.copiar}${ui.listo}</span></span></button>`;
 }
 
-function fila(etiqueta: string, valor: string, copia: string, id: string): string {
-  return `<div class="row"><div><span class="k">${escapeHtml(etiqueta)}</span><span class="v">${escapeHtml(valor)}</span></div>${botonCopiar(copia, id)}</div>`;
+function copiarTodo(lineas: string[]): string {
+  return `<button class="btn" type="button" data-copy="${escapeHtml(lineas.join('\n'))}"><span data-estado>Copiar todos los datos</span></button>`;
 }
 
-function copiarTodo(texto: string, id: string): string {
-  return `<div class="acciones"><button class="copyall" type="button" data-copy="${escapeHtml(texto)}" data-id="${escapeHtml(id)}" data-label="Copiar todo">Copiar todo</button></div>`;
+/** Cuentas largas en grupos de cuatro para leerlas; se copian sin espacios. */
+function enGrupos(valor: string): string {
+  return valor.replace(/(.{4})(?=.)/g, '$1 ');
 }
 
-function img(src: string, alt: string): string {
-  return `<img src="${src}" alt="${escapeHtml(alt)}">`;
-}
-
-function recibo(): string {
-  const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(WHATSAPP_TEXTO)}`;
+function recibo(metodo: string): string {
+  const texto = `Hola, envío mi comprobante de pago (${metodo}).`;
+  const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
   const mail = `mailto:${comprobante.correo}?subject=${encodeURIComponent(comprobante.asunto)}`;
-  return `<div class="recibo">
-<a href="${escapeHtml(wa)}" rel="noopener">${logos.whatsapp}<span>WhatsApp</span></a>
-<a href="${escapeHtml(mail)}">Correo</a>
-</div>`;
-}
-
-function volver(): string {
-  return `<p class="volver"><button class="btn ghost" type="button" data-volver>Volver</button></p>`;
+  return `<div class="recibo"><p>Al terminar, envíe su comprobante</p>
+<a href="${escapeHtml(wa)}" target="_blank" rel="noopener">${logos.whatsapp}WhatsApp</a>
+<a href="${escapeHtml(mail)}">${ui.correo}Correo</a></div>`;
 }
 
 export function paginaAviso(titulo: string, texto: string): string {
-  return shell(titulo, `<main class="pin"><p>${escapeHtml(texto)}</p></main>`);
+  return shell(
+    titulo,
+    `<main class="pin"><span class="marca">${marca}PanaClaw</span><div class="aviso"><h1>${escapeHtml(titulo)}</h1><p>${escapeHtml(texto)}</p></div></main>`,
+  );
+}
+
+/** El mazo se asoma bajo el PIN y, al entrar, sube hasta su sitio. */
+function mazoAsomado(): string {
+  return `<div class="asoma" aria-hidden="true">${GRUPOS.map((g, i) => `<i style="${estiloGrupo(g)};top:${i * 27}px"></i>`).join('')}</div>`;
 }
 
 export function paginaPin(base: string, error = ''): string {
   const action = `${base}/entrar`;
   return shell(
-    'PIN',
-    `<main class="pin">
+    'Pagos · PanaClaw',
+    `<main class="pin${error ? ' mal' : ''}">
+<span class="marca">${marca}PanaClaw</span>
 <form method="post" action="${escapeHtml(action)}" autocomplete="off">
-<label for="pin">PIN</label>
-<input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="one-time-code" required>
-${error ? `<p class="err" role="alert">${escapeHtml(error)}</p>` : ''}
+<label for="pin">Ingrese su PIN para pagar</label>
+<input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="one-time-code" required autofocus${error ? ' aria-invalid="true" aria-describedby="pin-error"' : ''}>
+${error ? `<p class="err" id="pin-error" role="alert">${escapeHtml(error)}</p>` : ''}
 <button class="btn" type="submit">Entrar</button>
 </form>
-</main>`,
+</main>
+${mazoAsomado()}`,
   );
 }
 
-export function paginaDatos(base: string): string {
-  const qrEvm = qrSvg(cripto.evm, 'Código QR de la dirección');
-  const qrSol = qrSvg(cripto.solana, 'Código QR de la dirección');
-  const todoPa = [`Banco: ${bancoPanama.banco}`, `Tipo: ${bancoPanama.tipo}`, `Cuenta: ${bancoPanama.cuenta}`, `Titular: ${bancoPanama.titular}`].join('\n');
-  const todoUs = [`Banco: ${bancoUsa.banco}`, `Tipo: ${bancoUsa.tipo}`, `Cuenta: ${bancoUsa.cuenta}`, `Routing ACH y Wire: ${bancoUsa.routing}`, `Titular: ${bancoUsa.titular}`].join('\n');
-  const todoSepa = [`Banco: ${sepa.banco}`, `IBAN: ${sepa.iban}`, `BIC: ${sepa.bic}`, `Nota: ${sepa.nota}`].join('\n');
-  const todoSpei = [`Institución: ${spei.institucion}`, `CLABE: ${spei.clabe}`, `Mínimo: ${spei.minimo}`].join('\n');
+interface Metodo {
+  id: string;
+  nombre: string;
+  detalle?: string;
+  logo: string;
+  clase?: string;
+  cuerpo: string;
+}
 
-  const servicios = serviciosFijos
-    .map(
-      (s) =>
-        `<article class="tile"><strong>${escapeHtml(s.nombre)}</strong><span>${escapeHtml(s.precio)}</span><a href="${escapeHtml(s.href)}" rel="noopener">Pagar</a></article>`,
-    )
+interface Grupo {
+  nombre: string;
+  /** Logos de la carátula. Si falta, salen de sus métodos. */
+  logos?: string[];
+  /** Botones que se ven al abrir el grupo. */
+  metodos?: Metodo[];
+  /** Contenido directo, para un grupo sin métodos que elegir. */
+  cuerpo?: string;
+}
+
+const RED = {
+  BEP20: iconos.bnb,
+  'ERC-20': iconos.eth,
+  Polygon: iconos.polygon,
+  Base: logos.base,
+  Solana: iconos.sol,
+} as const;
+
+function moneda(nombre: string, icono: string, redes: (keyof typeof RED)[], extra = ''): Metodo {
+  const direccion = redes[0] === 'Solana' ? cripto.solana : cripto.evm;
+  const botones = redes
+    .map((r) => `<button class="red" type="button" data-red="${r}" aria-pressed="false">${unico(RED[r])}${r}</button>`)
     .join('');
+  return {
+    id: nombre.toLowerCase(),
+    nombre,
+    logo: icono,
+    clase: nombre === 'SOL' ? 'sol' : 'lleno',
+    cuerpo: `<div data-moneda="${nombre}" data-extra="${escapeHtml(extra)}">
+<p class="paso">¿Por qué red?</p>
+<div class="redes" role="group" aria-label="Red">${botones}</div>
+<div data-destino hidden><div class="destino">
+${qrSvg(direccion, `Código QR de la dirección para ${nombre}`)}
+<p class="alerta" data-alerta role="status"></p>
+${dato('Dirección', direccion)}
+</div>${recibo(nombre)}</div>
+</div>`,
+  };
+}
 
-  const tarjeta = `
-<div class="logos" aria-label="Visa, Mastercard, American Express, Apple Pay y Google Pay">
-<span class="chip">${iconos.visa}</span>
-<span class="chip">${iconos.mastercard}</span>
-<span class="chip">${iconos.amex}</span>
-<span class="chip">${iconos.applepay}</span>
-<span class="chip gpay">${iconos.googlepay}</span>
-</div>
-<a class="btn" href="${escapeHtml(stripeLibre)}" rel="noopener">Monto libre</a>
-<div class="bloque">
-<div class="marca"><span class="chip">${iconos.paypal}</span></div>
-<div class="rows">${fila('Correo', paypal.correo, paypal.correo, 'paypal')}</div>
-<p style="margin-top:12px"><a class="btn" href="${escapeHtml(paypal.pagar)}" rel="noopener">PayPal</a></p>
-</div>
-<div class="bloque"><div class="grid">${servicios}</div></div>
-${recibo()}
-${volver()}`;
+/** Para sumar un método (otra wallet, otro banco) basta agregarlo a su grupo. */
+function grupos(): Record<GrupoId, Grupo> {
+  const opcion = (nombre: string, precio: string, href: string, boton: string, marcada = false): string =>
+    `<label class="opcion"><input type="radio" name="servicio" value="${escapeHtml(href)}" data-boton="${escapeHtml(boton)}"${marcada ? ' checked' : ''}><span>${escapeHtml(nombre)}</span><b>${escapeHtml(precio)}</b></label>`;
 
-  const panama = `
-<div class="bloque">
-<div class="marca">${logos.yappy}</div>
-<div class="rows">${fila('Número', yappy.numero, yappy.copia, 'yappy')}</div>
+  return {
+    tarjeta: {
+      nombre: 'Tarjeta',
+      logos: [iconos.visa, iconos.mastercard, iconos.amex, iconos.applepay].map((l) => `<span class="logo">${l}</span>`),
+      cuerpo: `<div class="datos" role="radiogroup" aria-label="Qué va a pagar">
+${opcion('Otro monto', '', stripeLibre, 'Escribir el monto', true)}
+${serviciosFijos.map((s) => opcion(s.nombre, s.precio, s.href, `Pagar ${s.precio}`)).join('\n')}
 </div>
-<div class="bloque">
-<div class="marca clara">${img(logos.bancoGeneral, 'Banco General')}</div>
-${copiarTodo(todoPa, 'pa-todo')}
-<div class="rows">
-${fila('Tipo', bancoPanama.tipo, bancoPanama.tipo, 'pa-tipo')}
-${fila('Cuenta', bancoPanama.cuenta, bancoPanama.cuenta, 'pa-cuenta')}
-${fila('Titular', bancoPanama.titular, bancoPanama.titular, 'pa-titular')}
+<div class="cobro"><a class="btn" data-cobro href="${escapeHtml(stripeLibre)}" rel="noopener">Escribir el monto</a></div>`,
+    },
+    wallets: {
+      nombre: 'Wallets',
+      metodos: [
+        {
+          id: 'paypal',
+          nombre: 'PayPal',
+          logo: iconos.paypal,
+          cuerpo: `<div class="datos">${dato('Enviar a', paypal.correo)}</div>
+<a class="btn" href="${escapeHtml(paypal.pagar)}" target="_blank" rel="noopener">Abrir PayPal</a>
+${recibo('PayPal')}`,
+        },
+      ],
+    },
+    panama: {
+      nombre: 'Yappy y Banco General',
+      metodos: [
+        {
+          id: 'yappy',
+          nombre: 'Yappy',
+          logo: yappyMarca,
+          clase: 'ancho',
+          cuerpo: `<div class="datos grande">${dato('Número', yappy.numero, yappy.copia)}</div>${recibo('Yappy')}`,
+        },
+        {
+          id: 'banco-general',
+          nombre: 'Banco General',
+          logo: `<img src="${logos.bancoGeneral}" alt="">`,
+          clase: 'bg',
+          cuerpo: `<div class="datos">
+${dato('Cuenta', bancoPanama.cuenta)}
+${dato('Tipo', bancoPanama.tipo)}
+${dato('Titular', bancoPanama.titular)}
 </div>
+${copiarTodo([`Banco: ${bancoPanama.banco}`, `Tipo: ${bancoPanama.tipo}`, `Cuenta: ${bancoPanama.cuenta}`, `Titular: ${bancoPanama.titular}`])}
+${recibo('Banco General')}`,
+        },
+      ],
+    },
+    internacional: {
+      nombre: 'Bancos internacionales',
+      metodos: [
+        {
+          id: 'estados-unidos',
+          nombre: 'Estados Unidos',
+          detalle: 'ACH, wire',
+          logo: `<img src="${logos.eeuu}" alt="">`,
+          clase: 'izq',
+          cuerpo: `<div class="datos">
+${dato('Banco', bancoUsa.banco)}
+${dato('Cuenta', bancoUsa.cuenta)}
+${dato('Routing (ACH y wire)', bancoUsa.routing)}
+${dato('Tipo', bancoUsa.tipo)}
+${dato('Titular', bancoUsa.titular)}
 </div>
-${recibo()}
-${volver()}`;
+${copiarTodo([`Banco: ${bancoUsa.banco}`, `Tipo: ${bancoUsa.tipo}`, `Cuenta: ${bancoUsa.cuenta}`, `Routing ACH y Wire: ${bancoUsa.routing}`, `Titular: ${bancoUsa.titular}`])}
+${recibo('Estados Unidos')}`,
+        },
+        {
+          id: 'europa',
+          nombre: 'Europa',
+          detalle: 'SEPA',
+          logo: `<img src="${logos.europa}" alt="">`,
+          cuerpo: `<div class="datos">
+${dato('IBAN', enGrupos(sepa.iban), sepa.iban)}
+${dato('BIC', sepa.bic)}
+${dato('Banco', sepa.banco)}
+</div>
+${copiarTodo([`Banco: ${sepa.banco}`, `IBAN: ${sepa.iban}`, `BIC: ${sepa.bic}`, `Nota: ${sepa.nota}`])}
+${recibo('Europa, SEPA')}`,
+        },
+        {
+          id: 'mexico',
+          nombre: 'México',
+          detalle: 'SPEI',
+          logo: `<img src="${logos.mexico}" alt="">`,
+          cuerpo: `<div class="datos">
+${dato('CLABE', enGrupos(spei.clabe), spei.clabe)}
+${dato('Institución', spei.institucion)}
+</div>
+<p class="nota">Monto mínimo: ${escapeHtml(spei.minimo)}</p>
+${copiarTodo([`Institución: ${spei.institucion}`, `CLABE: ${spei.clabe}`, `Mínimo: ${spei.minimo}`])}
+${recibo('México, SPEI')}`,
+        },
+      ],
+    },
+    cripto: {
+      nombre: 'Cripto',
+      logos: [iconos.usdt, iconos.usdc, iconos.eth].map((l) => `<span class="logo lleno">${l}</span>`),
+      metodos: [
+        moneda('USDT', iconos.usdt, ['BEP20', 'ERC-20', 'Polygon']),
+        moneda('USDC', iconos.usdc, ['BEP20', 'ERC-20', 'Base']),
+        moneda('ETH', iconos.eth, ['ERC-20', 'BEP20', 'Base']),
+        moneda('SOL', iconos.sol, ['Solana']),
+        moneda('BTCB', iconos.btc, ['BEP20'], 'No envíe Bitcoin nativo.'),
+      ],
+    },
+  };
+}
 
-  const internacional = `
-<div class="bloque">
-<div class="marca">${logos.lead}${img(logos.eeuu, 'Estados Unidos')}</div>
-${copiarTodo(todoUs, 'us-todo')}
-<div class="rows">
-${fila('Tipo', bancoUsa.tipo, bancoUsa.tipo, 'us-tipo')}
-${fila('Cuenta', bancoUsa.cuenta, bancoUsa.cuenta, 'us-cuenta')}
-${fila('Routing ACH y Wire', bancoUsa.routing, bancoUsa.routing, 'us-routing')}
-${fila('Titular', bancoUsa.titular, bancoUsa.titular, 'us-titular')}
-</div>
-</div>
-<div class="bloque">
-<div class="marca clara">${img(logos.bankingCircle, 'Banking Circle')}${img(logos.europa, 'Unión Europea')}</div>
-${copiarTodo(todoSepa, 'sepa-todo')}
-<div class="rows">
-${fila('IBAN', sepa.iban, sepa.iban, 'sepa-iban')}
-${fila('BIC', sepa.bic, sepa.bic, 'sepa-bic')}
-</div>
-</div>
-<div class="bloque">
-<div class="marca clara">${img(logos.tesored, 'Tesored')}${img(logos.mexico, 'México')}</div>
-${copiarTodo(todoSpei, 'mx-todo')}
-<div class="rows">
-${fila('CLABE', spei.clabe, spei.clabe, 'mx-clabe')}
-${fila('Mínimo', spei.minimo, spei.minimo, 'mx-min')}
-</div>
-</div>
-${recibo()}
-${volver()}`;
+export function paginaDatos(base: string): string {
+  copias = 0;
+  const todos = grupos();
+  const logo = (m: Metodo): string => `<span class="logo ${m.clase ?? ''}">${unico(m.logo)}</span>`;
 
-  const criptoHtml = `
-<p class="warn">No envíe Bitcoin nativo.</p>
-<div class="paso">
-<p>Paso 1. Moneda</p>
-<div class="picks" role="group" aria-label="Moneda">
-<button class="pick" type="button" data-coin="usdt" aria-pressed="false">${iconos.usdt}<span>USDT</span></button>
-<button class="pick" type="button" data-coin="usdc" aria-pressed="false">${iconos.usdc}<span>USDC</span></button>
-<button class="pick" type="button" data-coin="eth" aria-pressed="false">${iconos.eth}<span>ETH</span></button>
-<button class="pick" type="button" data-coin="sol" aria-pressed="false">${iconos.sol}<span>SOL</span></button>
-<button class="pick" type="button" data-coin="btcb" aria-pressed="false">${iconos.btc}<span>BTCB</span></button>
-</div>
-</div>
-<div class="paso" data-step-red hidden>
-<p>Paso 2. Red</p>
-<div class="picks" data-nets role="group" aria-label="Red"></div>
-</div>
-<div class="paso" data-crypto-out hidden>
-<p>Paso 3. Dirección</p>
-<p class="resumen" data-summary></p>
-<div class="rows">${fila('Dirección', cripto.evm, cripto.evm, 'crypto-addr')}</div>
-<div data-qr-evm>${qrEvm}</div>
-<div data-qr-sol hidden>${qrSol}</div>
-</div>
-<template id="net-usdt">
-<button class="pick" type="button" data-net="BEP20" data-chain="evm" aria-pressed="false">${iconos.bnb}<span>BEP20</span></button>
-<button class="pick" type="button" data-net="ERC-20" data-chain="evm" aria-pressed="false">${iconos.eth}<span>ERC-20</span></button>
-<button class="pick" type="button" data-net="Polygon" data-chain="evm" aria-pressed="false">${iconos.polygon}<span>Polygon</span></button>
-</template>
-<template id="net-usdc">
-<button class="pick" type="button" data-net="BEP20" data-chain="evm" aria-pressed="false">${iconos.bnb}<span>BEP20</span></button>
-<button class="pick" type="button" data-net="ERC-20" data-chain="evm" aria-pressed="false">${iconos.eth}<span>ERC-20</span></button>
-<button class="pick" type="button" data-net="Base" data-chain="evm" aria-pressed="false">${logos.base}<span>Base</span></button>
-</template>
-<template id="net-eth">
-<button class="pick" type="button" data-net="ERC-20" data-chain="evm" aria-pressed="false">${iconos.eth}<span>ERC-20</span></button>
-<button class="pick" type="button" data-net="BEP20" data-chain="evm" aria-pressed="false">${iconos.bnb}<span>BEP20</span></button>
-<button class="pick" type="button" data-net="Base" data-chain="evm" aria-pressed="false">${logos.base}<span>Base</span></button>
-</template>
-<template id="net-sol">
-<button class="pick" type="button" data-net="Solana" data-chain="sol" aria-pressed="false">${iconos.sol}<span>Solana</span></button>
-</template>
-<template id="net-btcb">
-<button class="pick" type="button" data-net="BEP20" data-chain="evm" aria-pressed="false">${iconos.bnb}<span>BEP20</span></button>
-</template>
-<span hidden data-evm="${escapeHtml(cripto.evm)}" data-sol="${escapeHtml(cripto.solana)}"></span>
-${recibo()}
-${volver()}`;
+  const mazo = GRUPOS.map((g, i) => {
+    const d = todos[g.id];
+    const caras = d.logos ?? (d.metodos ?? []).map(logo);
+    return `<button class="grupo" type="button" data-abrir="${g.id}" aria-expanded="false" style="${estiloGrupo(g)};--i:${i}">${marca.replace('<svg ', '<svg class="garra" ')}<b>${ui.atras}${d.nombre}</b><span class="pila">${caras.join('')}</span></button>`;
+  }).join('\n');
+
+  const paneles = GRUPOS.map((g) => {
+    const d = todos[g.id];
+    const lista = d.metodos ?? [];
+    const botones = lista
+      .map(
+        (m) =>
+          `<button class="metodo" type="button" data-metodo="${m.id}" aria-pressed="false" style="view-transition-name:m-${m.id};view-transition-class:metodo">${logo(m)}<b>${m.nombre}</b><i>${m.detalle ?? ''}</i>${ui.sigue}</button>`,
+      )
+      .join('\n');
+    const detalles = lista.map((m) => `<div class="detalle" data-detalle="${m.id}" hidden>${m.cuerpo}</div>`).join('\n');
+    return `<section data-panel="${g.id}" aria-label="${d.nombre}" style="--g:${g.color};--gi:${g.tinta}" hidden>${
+      lista.length ? `<div class="metodos" style="--n:${lista.length};">${botones}</div>` : ''
+    }<div style="view-transition-name:dentro">${d.cuerpo ?? ''}${detalles}</div></section>`;
+  }).join('\n');
 
   return shell(
-    'Pagos',
-    `<main class="wrap">
-<section data-vista="menu">
-<div class="menu">
-<button type="button" data-open="tarjeta"><span class="ico"><span class="chip">${iconos.visa}</span><span class="chip">${iconos.paypal}</span></span>Tarjeta y PayPal</button>
-<button type="button" data-open="panama"><span class="ico">${logos.yappy}</span>Panamá</button>
-<button type="button" data-open="intl"><span class="ico">${img(logos.eeuu, '')}${img(logos.europa, '')}${img(logos.mexico, '')}</span>Internacional</button>
-<button type="button" data-open="cripto"><span class="ico">${iconos.usdt}${iconos.btc}</span>Cripto</button>
+    'Pagos · PanaClaw',
+    `<header class="tope"><span class="marca">${marca}PanaClaw</span><form method="post" action="${escapeHtml(`${base}/salir`)}"><button type="submit">Salir</button></form></header>
+<main class="caja">
+<div class="mazo"><h1>¿Cómo desea pagar?</h1>
+${mazo}
 </div>
-<form class="salir" method="post" action="${escapeHtml(`${base}/salir`)}"><button class="btn ghost" type="submit">Salir</button></form>
-</section>
-<section data-vista="tarjeta" hidden>${tarjeta}</section>
-<section data-vista="panama" hidden>${panama}</section>
-<section data-vista="intl" hidden>${internacional}</section>
-<section data-vista="cripto" hidden>${criptoHtml}</section>
+<div class="dentro">
+${paneles}
+</div>
 </main>
 <script>
 (function(){
-  function vista(id){
-    document.querySelectorAll('[data-vista]').forEach(function(s){s.hidden=s.getAttribute('data-vista')!==id;});
-    window.scrollTo(0,0);
+  var $=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+  var ancho=matchMedia('(min-width:860px)'), quieto=matchMedia('(prefers-reduced-motion:reduce)');
+  var cuerpo=document.body;
+  if(document.documentElement.hasAttribute('data-vt')||location.hash) cuerpo.classList.remove('reparte');
+  setTimeout(function(){cuerpo.classList.remove('reparte');},1000);
+
+  // Cambia la pantalla y deja que el navegador anime de un estado al otro.
+  // Donde no exista esa función, el cambio es inmediato y todo sigue funcionando.
+  function animar(cambio){
+    cuerpo.classList.remove('reparte');
+    if(!document.startViewTransition||quieto.matches) return cambio();
+    document.startViewTransition(cambio);
   }
-  document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click', function(){vista(b.getAttribute('data-open'));});});
-  document.querySelectorAll('[data-volver]').forEach(function(b){b.addEventListener('click', function(){vista('menu');});});
-  var evm=(document.querySelector('[data-evm]')||{}).getAttribute('data-evm')||'';
-  var sol=(document.querySelector('[data-sol]')||{}).getAttribute('data-sol')||'';
-  var nets=document.querySelector('[data-nets]');
-  var stepRed=document.querySelector('[data-step-red]');
-  var out=document.querySelector('[data-crypto-out]');
-  var coinActual='';
-  var nombres={usdt:'USDT',usdc:'USDC',eth:'ETH',sol:'SOL',btcb:'BTCB'};
-  function setCoin(id){
-    coinActual=id;
-    document.querySelectorAll('[data-coin]').forEach(function(b){b.setAttribute('aria-pressed', b.getAttribute('data-coin')===id?'true':'false');});
-    var tpl=document.getElementById('net-'+id);
-    if(!nets||!tpl||!stepRed||!out) return;
-    nets.innerHTML=tpl.innerHTML;
-    stepRed.hidden=false;
-    out.hidden=true;
-    nets.querySelectorAll('[data-net]').forEach(function(b){b.addEventListener('click', function(){setNet(b);});});
+
+  // La dirección (#panama/yappy) manda: el botón Atrás del celular vuelve al mazo.
+  function pintar(){
+    var partes=location.hash.slice(1).split('/');
+    var panel=partes[0]?document.querySelector('[data-panel="'+CSS.escape(partes[0])+'"]'):null;
+    var id=panel?partes[0]:'';
+    var cambia=cuerpo.getAttribute('data-grupo')!==id;
+    cuerpo.setAttribute('data-grupo',id);
+    $('[data-abrir]').forEach(function(b){b.setAttribute('aria-expanded',String(b.getAttribute('data-abrir')===id));});
+    $('[data-panel]').forEach(function(p){p.hidden=p!==panel;});
+    if(panel){
+      var botones=$('[data-metodo]',panel);
+      var elegido=partes[1]||(botones.length===1?botones[0].getAttribute('data-metodo'):'');
+      var hay=false;
+      botones.forEach(function(b){var si=b.getAttribute('data-metodo')===elegido;hay=hay||si;b.setAttribute('aria-pressed',String(si));});
+      $('.metodos',panel).forEach(function(m){m.toggleAttribute('data-elegido',hay);});
+      $('[data-detalle]',panel).forEach(function(d){
+        d.hidden=d.getAttribute('data-detalle')!==elegido;
+        // Con una sola red no hay nada que elegir.
+        var redes=$('[data-red]',d);
+        if(!d.hidden&&redes.length===1) elegirRed(redes[0]);
+      });
+    }
+    if(cambia&&!ancho.matches) scrollTo(0,0);
   }
-  function setNet(btn){
-    nets.querySelectorAll('[data-net]').forEach(function(b){b.setAttribute('aria-pressed', b===btn?'true':'false');});
-    var chain=btn.getAttribute('data-chain');
-    var red=btn.getAttribute('data-net')||'';
-    var addr=chain==='sol'?sol:evm;
-    var row=document.querySelector('[data-crypto-out] .v');
-    var copy=document.querySelector('[data-crypto-out] [data-copy]');
-    var summary=document.querySelector('[data-summary]');
-    if(row) row.textContent=addr;
-    if(copy) copy.setAttribute('data-copy', addr);
-    if(summary) summary.textContent='Enviar '+(nombres[coinActual]||'')+' por '+red;
-    var qe=document.querySelector('[data-qr-evm]');
-    var qs=document.querySelector('[data-qr-sol]');
-    if(qe) qe.hidden=chain==='sol';
-    if(qs) qs.hidden=chain!=='sol';
-    if(out) out.hidden=false;
+
+  var propio=false;
+  function ir(hash,apilar){
+    animar(function(){
+      history[apilar?'pushState':'replaceState'](null,'',hash?'#'+hash:location.pathname);
+      pintar();
+    });
   }
-  document.querySelectorAll('[data-coin]').forEach(function(b){b.addEventListener('click', function(){setCoin(b.getAttribute('data-coin'));});});
-  document.querySelectorAll('[data-copy]').forEach(function(btn){
+  $('[data-abrir]').forEach(function(b){b.addEventListener('click',function(){
+    var id=b.getAttribute('data-abrir'), actual=cuerpo.getAttribute('data-grupo');
+    if(actual===id){ if(propio) history.back(); else ir('',false); return; }
+    ir(id,!actual);
+    if(!actual) propio=true;
+  });});
+  $('[data-metodo]').forEach(function(b){b.addEventListener('click',function(){
+    ir(cuerpo.getAttribute('data-grupo')+'/'+b.getAttribute('data-metodo'),false);
+  });});
+  addEventListener('popstate',function(){propio=!!location.hash;animar(pintar);});
+
+  function elegirRed(btn){
+    var caja=btn.closest('[data-moneda]');
+    $('[data-red]',caja).forEach(function(b){b.setAttribute('aria-pressed',String(b===btn));});
+    var extra=caja.getAttribute('data-extra');
+    caja.querySelector('[data-alerta]').textContent='Envíe solo '+caja.getAttribute('data-moneda')+' por la red '+btn.getAttribute('data-red')+'. Con otra moneda o red, el pago se pierde.'+(extra?' '+extra:'');
+    caja.querySelector('[data-destino]').hidden=false;
+  }
+  $('[data-red]').forEach(function(b){b.addEventListener('click',function(){
+    elegirRed(b);
+    b.closest('[data-moneda]').querySelector('.destino').scrollIntoView({block:'nearest',behavior:quieto.matches?'auto':'smooth'});
+  });});
+
+  var cobro=document.querySelector('[data-cobro]');
+  function cobrar(){
+    var r=document.querySelector('[name=servicio]:checked');
+    if(r){cobro.href=r.value;cobro.textContent=r.getAttribute('data-boton');}
+  }
+  $('[name=servicio]').forEach(function(r){r.addEventListener('change',cobrar);});
+  addEventListener('pageshow',cobrar);
+
+  $('[data-copy]').forEach(function(btn){
+    var estado=btn.querySelector('[data-estado]');
+    var original=estado.textContent, espera;
+    function listo(){
+      clearTimeout(espera);
+      estado.textContent='Copiado';btn.classList.add('ok');
+      espera=setTimeout(function(){estado.textContent=original;btn.classList.remove('ok');},1600);
+    }
+    function manual(v){
+      var i=document.createElement('textarea');i.value=v;document.body.appendChild(i);i.select();
+      try{if(document.execCommand('copy')) listo();}catch(e){}
+      document.body.removeChild(i);
+    }
     btn.addEventListener('click',function(){
-      var v=btn.getAttribute('data-copy')||'';
-      var original=btn.getAttribute('data-label')||'Copiar';
-      var done=function(){btn.textContent='Copiado';btn.setAttribute('data-ok','1');setTimeout(function(){btn.textContent=original;btn.removeAttribute('data-ok');},1400);};
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done).catch(function(){});}
-      else{var i=document.createElement('textarea');i.value=v;document.body.appendChild(i);i.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(i);}
+      var v=btn.getAttribute('data-copy');
+      if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(listo,function(){manual(v);});
+      else manual(v);
     });
   });
+
+  pintar();
 })();
 </script>`,
+    ' class="reparte" data-grupo=""',
   );
 }
