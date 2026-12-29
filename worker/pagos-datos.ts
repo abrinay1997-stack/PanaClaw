@@ -70,8 +70,20 @@ export const yappy = {
 } as const;
 
 export const paypal = {
-  correo: 'abrinay1997@gmail.com',
-  pagar: 'https://www.paypal.com/myaccount/transfer/homepage/pay',
+  pagar: 'https://paypal.me/BrianCarvajalMahecha',
+  /** Nombre que PayPal le muestra al cliente en ese enlace. */
+  nombre: 'BUKOFLOW LLC',
+} as const;
+
+export const airtm = {
+  pagar: 'https://airtm.me/brianea587e2b',
+  nombre: 'Brian Joel Carvajal Mahecha',
+} as const;
+
+/** Enlace que lleva el QR de «Recibir» de Binance; en el celular abre la app. */
+export const binance = {
+  pagar: 'https://app.binance.com/uni-qr/VNyQrmHr',
+  nombre: 'Abrinay',
 } as const;
 
 export const bancoPanama = {
@@ -86,6 +98,7 @@ export const bancoUsa = {
   tipo: 'Checking',
   cuenta: '210008705791',
   routing: '101019644',
+  direccion: '1801 Main St., Kansas City, MO 64108',
   titular: 'Brian Joel Carvajal Mahecha',
 } as const;
 
@@ -94,12 +107,14 @@ export const sepa = {
   iban: 'LU484080000041422241',
   bic: 'BCIRLULL',
   nota: 'Solo SEPA',
+  titular: 'Brian Joel Carvajal Mahecha',
 } as const;
 
 export const spei = {
   institucion: 'TESORED',
   clabe: '703010520079023937',
   minimo: '50 MXN',
+  titular: 'Brian Joel Carvajal Mahecha',
 } as const;
 
 export const cripto = {
@@ -116,7 +131,9 @@ export const comprobante = {
 export const secretosDePago = [
   yappy.numero,
   yappy.copia,
-  paypal.correo,
+  paypal.pagar,
+  airtm.pagar,
+  binance.pagar,
   bancoPanama.cuenta,
   bancoUsa.cuenta,
   bancoUsa.routing,
