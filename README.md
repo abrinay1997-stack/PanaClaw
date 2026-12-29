@@ -234,6 +234,17 @@ Cloudflare sirve el sitio. Se publica a mano desde GitHub → Actions →
 `wrangler.jsonc` define las rutas del dominio y `cloudflare/_headers` las
 cabeceras de seguridad y la caché.
 
+El portal de pagos vive en un Worker aparte, `panaclaw-pagos`
+(`wrangler.pagos.jsonc`). Atiende `pagos.panaclaw.com` y `panaclaw.com/pagar/`.
+Pide un PIN y solo entonces entrega los datos de cobro. El secreto se llama
+`PAGOS_PIN` y se carga en **ese** Worker, no en `panaclaw-sitio`:
+
+```bash
+npx wrangler secret put PAGOS_PIN --config wrangler.pagos.jsonc
+```
+
+Sin `PAGOS_PIN` el portal responde con un aviso y no muestra cuentas.
+
 `.github/workflows/ci.yml` solo verifica que el proyecto compile, en cada push a
 `main` y en cada pull request.
 

@@ -47,9 +47,13 @@ jobs:
         run: |
           node scripts/cloudflare-assets.mjs
           npx --yes wrangler@4.158.0 deploy --dry-run
+          npx --yes wrangler@4.158.0 deploy --dry-run --config wrangler.pagos.jsonc
 
       - name: Enlaces internos rotos
         run: npm run medir:enlaces
+
+      - name: Datos de cobro fuera del HTML estático
+        run: npm run medir:pagos
 
       # Playwright NO es dependencia del proyecto a propósito (ver README y
       # docs/convenciones.md): se instala aquí, solo para este job, sin tocar

@@ -1,0 +1,29 @@
+{
+  "name": "panaclaw-pagos",
+  "main": "worker/pagos.ts",
+  "compatibility_date": "2026-08-01",
+
+  // El PIN vive como secreto de ESTE Worker, no del sitio:
+  //   npx wrangler secret put PAGOS_PIN --config wrangler.pagos.jsonc
+  // Sin el secreto, el portal muestra un aviso y no entrega datos de pago.
+
+  "workers_dev": false,
+  "preview_urls": false,
+
+  // Subdominio propio + la misma página en panaclaw.com/pagar/.
+  // Las rutas /pagar* son más específicas que panaclaw.com/* del sitio, así
+  // que Cloudflare las manda aquí y el Worker del sitio no se despierta.
+  "routes": [
+    { "pattern": "pagos.panaclaw.com", "custom_domain": true },
+    { "pattern": "panaclaw.com/pagar*", "zone_name": "panaclaw.com" },
+    { "pattern": "www.panaclaw.com/pagar*", "zone_name": "panaclaw.com" }
+  ],
+
+  "ratelimits": [
+    { "name": "PAGOS_IP", "namespace_id": "7003", "simple": { "limit": 5, "period": 60 } }
+  ],
+
+  "observability": {
+    "enabled": true
+  }
+}
