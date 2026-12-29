@@ -234,6 +234,10 @@ body.reparte .grupo{animation:vuelve .6s var(--sale) both;animation-delay:calc(v
   [data-elegido][style*="--n:7;"] .metodo .logo{width:30px;height:30px}
   [data-elegido][style*="--n:7;"] .metodo b{font-size:13px}
 }
+/* En el celular nadie escanea su propia pantalla: primero el número. En computadora, primero el QR. */
+.yappy{display:grid;gap:12px}
+.yappy .datos{margin:0}
+@media (min-width:860px){.yappy .destino{order:-1}}
 @media (min-width:860px){.solo-movil{display:none}}
 @media (max-width:859px){.solo-pc{display:none}}
 /* ---------- Volver, al alcance del pulgar ---------- */
@@ -520,7 +524,12 @@ ${serviciosFijos.map((s) => opcion(s.nombre, s.precio, s.href, `Pagar ${s.precio
           nombre: 'Yappy',
           logo: yappyMarca,
           clase: 'ancho',
-          cuerpo: `<div class="datos grande">${dato('Número', yappy.numero, yappy.copia)}</div>${recibo('Yappy')}`,
+          cuerpo: `<div class="yappy"><div class="datos grande">${dato('Número', yappy.numero, yappy.copia)}</div>
+<div class="destino">
+${qrSvg(yappy.qr, 'Código QR para pagar con Yappy')}
+<p class="alerta">Escanee con la app de Yappy. A nombre de ${escapeHtml(yappy.nombre)}.</p>
+</div></div>
+${recibo('Yappy')}`,
         },
         {
           id: 'banco-general',
