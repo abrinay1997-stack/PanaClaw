@@ -152,6 +152,17 @@ h1{font-size:34px;line-height:1.05;font-weight:750;letter-spacing:-.03em;text-wr
 .recibo svg{width:20px;height:20px}
 
 /* ---------- Tarjeta ---------- */
+.logo.tono{background:var(--g);color:var(--gi)}
+.acordeon{border-radius:22px;background:var(--sup);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.acordeon .metodo{background:none;box-shadow:none}
+.acordeon .metodo:focus-visible{outline-offset:-3px}
+.acordeon .metodo>svg{transition:transform .35s var(--sale)}
+.acordeon [aria-expanded=true]>svg{transform:rotate(180deg)}
+.pliegue{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--sale)}
+.pliegue>div{overflow:hidden}
+[aria-expanded=true]+.pliegue{grid-template-rows:1fr}
+.pliegue .opcion:first-child{border-top:1px solid var(--line)}
+.cobro .btn{animation:sube .35s var(--sale)}
 .opcion{display:flex;align-items:center;gap:14px;min-height:58px;padding:9px 18px;cursor:pointer;transition:background .2s}
 .opcion+.opcion{border-top:1px solid var(--line)}
 .opcion input{appearance:none;width:24px;height:24px;margin:0;flex:none;border-radius:50%;box-shadow:inset 0 0 0 2px #5a5960;transition:box-shadow .22s var(--sale);outline:none}
@@ -212,6 +223,9 @@ body.reparte .grupo{animation:vuelve .6s var(--sale) both;animation-delay:calc(v
   .grande .v{font-size:31px}
   .metodo i{display:none}
   .metodo>svg{margin-left:auto}
+  .metodo{gap:12px;padding:14px}
+  .metodo .logo{width:46px;height:46px}
+  .metodo b{font-size:17px}
   .red{gap:5px;padding:0 4px;font-size:13px}
   .red svg{width:22px;height:22px}
 }
@@ -250,6 +264,9 @@ const ui = {
   sigue: trazo('<path d="m9 5 7 7-7 7"/>'),
   atras: trazo('<path d="m15 5-7 7 7 7"/>'),
   copiar: trazo('<rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.500V6A2.5 2.5 0 0 0 13 3.500H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.500h2.5"/>'),
+  abajo: trazo('<path d="m5 9 7 7 7-7"/>'),
+  monto: trazo('<path d="M12 3v18M16.5 7.5C16 6 14.3 5.2 12 5.200c-2.6 0-4.5 1.2-4.5 3.3 0 4.6 9.2 2.2 9.2 6.9 0 2.2-2 3.4-4.7 3.4-2.5 0-4.3-1-4.8-2.8"/>'),
+  servicios: trazo('<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>'),
   listo: trazo('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
   correo: trazo('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>'),
 };
@@ -392,18 +409,21 @@ ${dato('Dirección', direccion)}
 
 /** Para sumar un método (otra wallet, otro banco) basta agregarlo a su grupo. */
 function grupos(): Record<GrupoId, Grupo> {
-  const opcion = (nombre: string, precio: string, href: string, boton: string, marcada = false): string =>
-    `<label class="opcion"><input type="radio" name="servicio" value="${escapeHtml(href)}" data-boton="${escapeHtml(boton)}"${marcada ? ' checked' : ''}><span>${escapeHtml(nombre)}</span><b>${escapeHtml(precio)}</b></label>`;
+  const opcion = (nombre: string, precio: string, href: string, boton: string): string =>
+    `<label class="opcion"><input type="radio" name="servicio" value="${escapeHtml(href)}" data-boton="${escapeHtml(boton)}"><span>${escapeHtml(nombre)}</span><b>${escapeHtml(precio)}</b></label>`;
 
   return {
     tarjeta: {
       nombre: 'Tarjeta',
       logos: [iconos.visa, iconos.mastercard, iconos.amex, iconos.applepay].map((l) => `<span class="logo">${l}</span>`),
-      cuerpo: `<div class="datos" role="radiogroup" aria-label="Qué va a pagar">
-${opcion('Otro monto', '', stripeLibre, 'Escribir el monto', true)}
+      cuerpo: `<div class="metodos">
+<a class="metodo" href="${escapeHtml(stripeLibre)}" rel="noopener"><span class="logo tono">${ui.monto}</span><b>Otro monto</b><i></i>${ui.sigue}</a>
+<div class="acordeon"><button class="metodo" type="button" data-acordeon aria-expanded="false" aria-controls="servicios"><span class="logo tono">${ui.servicios}</span><b>Servicios PanaClaw</b><i></i>${ui.abajo}</button>
+<div class="pliegue" id="servicios" inert><div role="radiogroup" aria-label="Servicios PanaClaw">
 ${serviciosFijos.map((s) => opcion(s.nombre, s.precio, s.href, `Pagar ${s.precio}`)).join('\n')}
+</div></div></div>
 </div>
-<div class="cobro"><a class="btn" data-cobro href="${escapeHtml(stripeLibre)}" rel="noopener">Escribir el monto</a></div>`,
+<div class="cobro" data-cobro-caja hidden><a class="btn" data-cobro href="${escapeHtml(stripeLibre)}" rel="noopener">Pagar</a></div>`,
     },
     wallets: {
       nombre: 'Wallets',
@@ -613,10 +633,20 @@ ${paneles}
   });});
 
   var cobro=document.querySelector('[data-cobro]');
+  var acordeon=document.querySelector('[data-acordeon]');
+  // «Pagar» aparece solo con la lista abierta y un servicio elegido.
   function cobrar(){
     var r=document.querySelector('[name=servicio]:checked');
+    var abierto=acordeon.getAttribute('aria-expanded')==='true';
+    document.querySelector('[data-cobro-caja]').hidden=!(r&&abierto);
     if(r){cobro.href=r.value;cobro.textContent=r.getAttribute('data-boton');}
   }
+  acordeon.addEventListener('click',function(){
+    var abrir=acordeon.getAttribute('aria-expanded')!=='true';
+    acordeon.setAttribute('aria-expanded',String(abrir));
+    document.getElementById('servicios').inert=!abrir;
+    cobrar();
+  });
   $('[name=servicio]').forEach(function(r){r.addEventListener('change',cobrar);});
   addEventListener('pageshow',cobrar);
 
