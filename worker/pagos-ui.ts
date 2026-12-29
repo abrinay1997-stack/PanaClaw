@@ -60,7 +60,11 @@ h1{font-size:34px;line-height:1.05;font-weight:750;letter-spacing:-.03em;text-wr
 .marca{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em}
 .marca svg{width:30px;height:30px;fill:#ff5100}
 
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;padding:0 22px;border-radius:18px;background:var(--g);color:var(--gi);font-weight:700;font-size:18px;text-align:center;transition:transform .16s var(--sale)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;padding:0 22px 3px;border-radius:20px;background:var(--g);color:var(--gi);font-weight:700;font-size:18px;text-align:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.17);transition:transform .16s var(--sale),box-shadow .16s,filter .2s}
+.btn>svg,.btn .ico svg{width:21px;height:21px;stroke-width:2.2;flex:none}
+.btn .ico{display:grid}
+.btn>svg{transition:transform .25s var(--sale)}
+.btn:active{box-shadow:inset 0 0 0 rgba(0,0,0,.17)}
 .btn:active,.metodo:active,.red:active,.grupo:active{transform:scale(.97)}
 
 /* ---------- PIN ---------- */
@@ -104,8 +108,9 @@ h1{font-size:34px;line-height:1.05;font-weight:750;letter-spacing:-.03em;text-wr
 
 /* ---------- Grupo abierto ---------- */
 .dentro{padding-top:14px}
+[data-panel]{--tono:color-mix(in srgb,var(--g) 13%,#17171a);--borde:color-mix(in srgb,var(--g) 32%,#17171a)}
 .metodos{display:grid;gap:10px}
-.metodo{display:flex;align-items:center;gap:16px;width:100%;min-height:84px;padding:14px 18px;border-radius:22px;background:var(--sup);box-shadow:inset 0 0 0 1px var(--line);transition:transform .16s var(--sale),background .2s}
+.metodo{display:flex;align-items:center;gap:16px;width:100%;min-height:92px;padding:16px 16px 18px 18px;border-radius:24px;background:var(--tono);box-shadow:inset 0 0 0 1px var(--borde),inset 0 -4px 0 rgba(0,0,0,.22);transition:transform .16s var(--sale),background .2s,color .2s}
 .metodo .logo{width:52px;height:52px;border-radius:15px}
 .metodo .logo svg{width:34px;height:34px}
 .metodo .logo.ancho svg{width:42px;height:auto}
@@ -113,13 +118,13 @@ h1{font-size:34px;line-height:1.05;font-weight:750;letter-spacing:-.03em;text-wr
 .metodo .logo.bg img{width:36px;height:36px}
 .metodo b{font-size:19px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
 .metodo i{margin-left:auto;font-style:normal;color:var(--muted);font-size:15px;white-space:nowrap}
-.metodo>svg{width:20px;height:20px;color:var(--muted);flex:none}
+.metodo>svg{width:38px;height:38px;padding:9px;border-radius:50%;background:var(--g);color:var(--gi);stroke-width:2.6;flex:none;transition:transform .25s var(--sale)}
 .metodos[data-elegido]{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
 [data-elegido] .metodo{flex-direction:column;justify-content:center;gap:8px;min-height:98px;padding:12px 4px;text-align:center}
 [data-elegido] .metodo .logo{width:44px;height:44px;border-radius:13px}
 [data-elegido] .metodo b{font-size:13.5px;line-height:1.15;white-space:normal}
 [data-elegido] .metodo i,[data-elegido] .metodo>svg{display:none}
-.metodo[aria-pressed=true]{background:var(--sup2);box-shadow:inset 0 0 0 2px var(--g)}
+.metodo[aria-pressed=true]{background:var(--g);color:var(--gi);box-shadow:inset 0 -4px 0 rgba(0,0,0,.17)}
 .metodos[style*="--n:1;"] .metodo{flex-direction:row;min-height:76px;gap:14px;justify-content:flex-start;padding:12px 18px}
 .metodos[style*="--n:1;"] .metodo b{font-size:19px}
 .detalle{padding-top:14px}
@@ -139,7 +144,7 @@ h1{font-size:34px;line-height:1.05;font-weight:750;letter-spacing:-.03em;text-wr
 /* «Copiado» ocupa el lugar de la etiqueta: el dato no se mueve. */
 .dato.ok .k{font-size:0}
 .dato.ok .k::after{content:"Copiado";font-size:14px;color:var(--text)}
-.ok .ico{background:var(--g);color:var(--gi)}
+.dato.ok .ico{background:var(--g);color:var(--gi)}
 .ok .ico svg{transform:scale(.3);opacity:0}
 .ok .ico svg+svg{transform:none;opacity:1}
 .grande .dato{min-height:116px}
@@ -148,18 +153,29 @@ h1{font-size:34px;line-height:1.05;font-weight:750;letter-spacing:-.03em;text-wr
 
 .recibo{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
 .recibo p{flex:1 1 100%;color:var(--muted);font-size:15px;padding:0 4px}
-.recibo a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);font-weight:600}
+.recibo a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:56px;border-radius:18px;background:var(--sup2);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);font-weight:650;transition:transform .16s var(--sale)}
+.recibo a:active{transform:scale(.97)}
 .recibo svg{width:20px;height:20px}
 
 /* ---------- Tarjeta ---------- */
 .logo.tono{background:var(--g);color:var(--gi)}
-.acordeon{border-radius:22px;background:var(--sup);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.acordeon{border-radius:24px;background:var(--tono);box-shadow:inset 0 0 0 1px var(--borde),inset 0 -4px 0 rgba(0,0,0,.22);overflow:hidden}
 .acordeon .metodo{background:none;box-shadow:none}
+.acordeon .metodo:active{transform:none}
+.acordeon .opcion,.acordeon .opcion:first-child{border-color:var(--borde)}
 .acordeon .metodo:focus-visible{outline-offset:-3px}
 .acordeon .metodo>svg{transition:transform .35s var(--sale)}
 .acordeon [aria-expanded=true]>svg{transform:rotate(180deg)}
 .pliegue{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--sale)}
 .pliegue>div{overflow:hidden}
+.monto{display:flex;align-items:center;justify-content:center;gap:4px;padding:10px 18px 30px;font-size:54px;line-height:1;font-weight:750;letter-spacing:-.04em;cursor:text}
+.monto span{color:var(--muted)}
+.monto:has(input:not(:placeholder-shown)) span{color:var(--g)}
+.monto input{field-sizing:content;width:auto;min-width:2.3em;max-width:calc(100% - 40px);padding:6px 0;border:0;background:none;outline:none;font:inherit;letter-spacing:inherit;caret-color:var(--g)}
+@supports not (field-sizing:content){.monto input{width:5.2em}}
+.monto input:not(:placeholder-shown){min-width:1ch}
+.monto input::placeholder{color:#5f5d63}
+.limite{margin:-14px 18px 20px;text-align:center;font-size:15px;color:#ffb59a}
 [aria-expanded=true]+.pliegue{grid-template-rows:1fr}
 .pliegue .opcion:first-child{border-top:1px solid var(--line)}
 .cobro .btn{animation:sube .35s var(--sale)}
@@ -169,15 +185,15 @@ h1{font-size:34px;line-height:1.05;font-weight:750;letter-spacing:-.03em;text-wr
 .opcion input:checked{box-shadow:inset 0 0 0 8px var(--g)}
 .opcion span{flex:1;line-height:1.25}
 .opcion b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.opcion:has(:checked){background:var(--sup2)}
+.opcion:has(:checked){background:var(--borde)}
 .opcion:has(:focus-visible){outline:3px solid var(--text);outline-offset:-3px}
 .cobro{position:sticky;bottom:0;padding:12px 0 max(16px,env(safe-area-inset-bottom));background:var(--bg)}
 
 /* ---------- Cripto ---------- */
 .redes{display:flex;gap:8px;margin-bottom:12px}
-.red{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;min-height:56px;padding:0 8px;border-radius:17px;background:var(--sup);box-shadow:inset 0 0 0 1px var(--line);font-weight:650;white-space:nowrap;transition:transform .16s var(--sale)}
+.red{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;min-height:56px;padding:0 8px;border-radius:18px;background:var(--tono);box-shadow:inset 0 0 0 1px var(--borde),inset 0 -3px 0 rgba(0,0,0,.22);font-weight:650;white-space:nowrap;transition:transform .16s var(--sale)}
 .red svg{width:26px;height:26px;border-radius:50%;flex:none}
-.red[aria-pressed=true]{background:var(--sup2);box-shadow:inset 0 0 0 2px var(--g)}
+.red[aria-pressed=true]{background:var(--g);color:var(--gi);box-shadow:inset 0 -3px 0 rgba(0,0,0,.17)}
 .paso{margin:2px 4px 10px;color:var(--muted);font-size:15px}
 .destino{border-radius:22px;background:var(--sup);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;animation:sube .4s var(--sale)}
 .destino .qr{display:block;width:196px;height:196px;margin:20px auto 16px;border-radius:16px}
@@ -246,7 +262,11 @@ body.reparte .grupo{animation:vuelve .6s var(--sale) both;animation-delay:calc(v
 @media (hover:hover){
   .btn:hover{filter:brightness(1.08)}
   .tope button:hover{color:var(--text)}
-  .metodo:hover,.dato:hover,.opcion:hover,.red:hover,.recibo a:hover{background:var(--sup2)}
+  .dato:hover{background:var(--sup2)}
+  .opcion:not(:has(:checked)):hover{background:color-mix(in srgb,var(--g) 20%,#17171a)}
+  .recibo a:hover{background:#34343a}
+  .metodo:not([aria-pressed=true]):hover,.red:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--g) 22%,#17171a)}
+  .metodo:not([data-acordeon]):hover>svg,.btn:hover>svg{transform:translateX(3px)}
   body[data-grupo=""] .grupo:hover{transform:translateY(-10px)}
   body:not([data-grupo=""]) .grupo:not([aria-expanded=true]):hover{filter:brightness(.8)}
 }
@@ -264,6 +284,7 @@ const ui = {
   sigue: trazo('<path d="m9 5 7 7-7 7"/>'),
   atras: trazo('<path d="m15 5-7 7 7 7"/>'),
   copiar: trazo('<rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.500V6A2.5 2.5 0 0 0 13 3.500H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.500h2.5"/>'),
+  flecha: trazo('<path d="M5 12h14M13 6l6 6-6 6"/>'),
   abajo: trazo('<path d="m5 9 7 7 7-7"/>'),
   monto: trazo('<path d="M12 3v18M16.5 7.5C16 6 14.3 5.2 12 5.200c-2.6 0-4.5 1.2-4.5 3.3 0 4.6 9.2 2.2 9.2 6.9 0 2.2-2 3.4-4.7 3.4-2.5 0-4.3-1-4.8-2.8"/>'),
   servicios: trazo('<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>'),
@@ -312,7 +333,7 @@ function dato(etiqueta: string, valor: string, copia: string = valor): string {
 }
 
 function copiarTodo(lineas: string[]): string {
-  return `<button class="btn" type="button" data-copy="${escapeHtml(lineas.join('\n'))}"><span data-estado>Copiar todos los datos</span></button>`;
+  return `<button class="btn" type="button" data-copy="${escapeHtml(lineas.join('\n'))}"><span class="ico">${ui.copiar}${ui.listo}</span><span data-estado>Copiar todos los datos</span></button>`;
 }
 
 /** Cuentas largas en grupos de cuatro para leerlas; se copian sin espacios. */
@@ -351,7 +372,7 @@ export function paginaPin(base: string, error = ''): string {
 <label for="pin">Ingrese su PIN para pagar</label>
 <input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="one-time-code" required autofocus${error ? ' aria-invalid="true" aria-describedby="pin-error"' : ''}>
 ${error ? `<p class="err" id="pin-error" role="alert">${escapeHtml(error)}</p>` : ''}
-<button class="btn" type="submit">Entrar</button>
+<button class="btn" type="submit">Entrar${ui.flecha}</button>
 </form>
 </main>
 ${mazoAsomado()}`,
@@ -417,13 +438,17 @@ function grupos(): Record<GrupoId, Grupo> {
       nombre: 'Tarjeta',
       logos: [iconos.visa, iconos.mastercard, iconos.amex, iconos.applepay].map((l) => `<span class="logo">${l}</span>`),
       cuerpo: `<div class="metodos">
-<a class="metodo" href="${escapeHtml(stripeLibre)}" rel="noopener"><span class="logo tono">${ui.monto}</span><b>Otro monto</b><i></i>${ui.sigue}</a>
-<div class="acordeon"><button class="metodo" type="button" data-acordeon aria-expanded="false" aria-controls="servicios"><span class="logo tono">${ui.servicios}</span><b>Servicios PanaClaw</b><i></i>${ui.abajo}</button>
+<div class="acordeon"><button class="metodo" type="button" data-acordeon="monto" aria-expanded="false" aria-controls="monto"><span class="logo tono">${ui.monto}</span><b>Otro monto</b><i></i>${ui.abajo}</button>
+<div class="pliegue" id="monto" inert><div>
+<label class="monto"><span aria-hidden="true">$</span><input id="monto-valor" type="text" inputmode="decimal" autocomplete="off" maxlength="9" placeholder="0.00" aria-label="Monto en dólares" aria-describedby="monto-limite"></label>
+<p class="limite" id="monto-limite" role="status" hidden></p>
+</div></div></div>
+<div class="acordeon"><button class="metodo" type="button" data-acordeon="servicios" aria-expanded="false" aria-controls="servicios"><span class="logo tono">${ui.servicios}</span><b>Servicios PanaClaw</b><i></i>${ui.abajo}</button>
 <div class="pliegue" id="servicios" inert><div role="radiogroup" aria-label="Servicios PanaClaw">
 ${serviciosFijos.map((s) => opcion(s.nombre, s.precio, s.href, `Pagar ${s.precio}`)).join('\n')}
 </div></div></div>
 </div>
-<div class="cobro" data-cobro-caja hidden><a class="btn" data-cobro href="${escapeHtml(stripeLibre)}" rel="noopener">Pagar</a></div>`,
+<div class="cobro" data-cobro-caja hidden><a class="btn" data-cobro href="${escapeHtml(stripeLibre)}" rel="noopener"><span data-cobro-texto>Pagar</span>${ui.flecha}</a></div>`,
     },
     wallets: {
       nombre: 'Wallets',
@@ -433,7 +458,7 @@ ${serviciosFijos.map((s) => opcion(s.nombre, s.precio, s.href, `Pagar ${s.precio
           nombre: 'PayPal',
           logo: iconos.paypal,
           cuerpo: `<div class="datos">${dato('Enviar a', paypal.correo)}</div>
-<a class="btn" href="${escapeHtml(paypal.pagar)}" target="_blank" rel="noopener">Abrir PayPal</a>
+<a class="btn" href="${escapeHtml(paypal.pagar)}" target="_blank" rel="noopener">Abrir PayPal${ui.flecha}</a>
 ${recibo('PayPal')}`,
         },
       ],
@@ -469,7 +494,7 @@ ${recibo('Banco General')}`,
         {
           id: 'estados-unidos',
           nombre: 'Estados Unidos',
-          detalle: 'ACH, wire',
+          detalle: 'ACH',
           logo: `<img src="${logos.eeuu}" alt="">`,
           clase: 'izq',
           cuerpo: `<div class="datos">
@@ -633,20 +658,53 @@ ${paneles}
   });});
 
   var cobro=document.querySelector('[data-cobro]');
-  var acordeon=document.querySelector('[data-acordeon]');
-  // «Pagar» aparece solo con la lista abierta y un servicio elegido.
-  function cobrar(){
-    var r=document.querySelector('[name=servicio]:checked');
-    var abierto=acordeon.getAttribute('aria-expanded')==='true';
-    document.querySelector('[data-cobro-caja]').hidden=!(r&&abierto);
-    if(r){cobro.href=r.value;cobro.textContent=r.getAttribute('data-boton');}
+  var libre=cobro.href, campo=document.getElementById('monto-valor'), limite=document.getElementById('monto-limite');
+  // En centavos. Son los límites del enlace de Stripe: fuera de ellos Stripe
+  // ignora el monto y cobra su valor sugerido sin avisar. Si cambian allá, cambiar aquí.
+  var MINIMO=500, MAXIMO=1000000, avisoMinimo;
+  function dolares(c){return '$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2});}
+  function centavos(t){
+    var punto=t.indexOf('.')>=0;
+    if(!punto) t=t.replace(/,(\\d{1,2})$/,'.$1');
+    return Math.round(parseFloat(t.replace(/,/g,''))*100)||0;
   }
-  acordeon.addEventListener('click',function(){
-    var abrir=acordeon.getAttribute('aria-expanded')!=='true';
-    acordeon.setAttribute('aria-expanded',String(abrir));
-    document.getElementById('servicios').inert=!abrir;
+  // «Pagar» aparece solo cuando ya se sabe qué se va a cobrar.
+  function cobrar(){
+    var abierto=document.querySelector('[data-acordeon][aria-expanded=true]');
+    var cual=abierto?abierto.getAttribute('data-acordeon'):'', href='', texto='';
+    if(cual==='servicios'){
+      var r=document.querySelector('[name=servicio]:checked');
+      if(r){href=r.value;texto=r.getAttribute('data-boton');}
+    }
+    if(cual==='monto'){
+      var c=centavos(campo.value);
+      if(c>=MINIMO&&c<=MAXIMO){href=libre+'?__prefilled_amount='+c;texto='Pagar '+dolares(c);}
+      clearTimeout(avisoMinimo);
+      limite.hidden=c<=MAXIMO;
+      if(c>MAXIMO) limite.textContent='El máximo por pago es '+dolares(MAXIMO)+'.';
+      // Espera a que termine de escribir: «1» puede ser el inicio de «125».
+      else if(campo.value&&c<MINIMO) avisoMinimo=setTimeout(function(){limite.textContent='El mínimo es '+dolares(MINIMO)+'.';limite.hidden=false;},1000);
+    }
+    document.querySelector('[data-cobro-caja]').hidden=!href;
+    if(href){cobro.href=href;document.querySelector('[data-cobro-texto]').textContent=texto;}
+  }
+  $('[data-acordeon]').forEach(function(a){a.addEventListener('click',function(){
+    var abrir=a.getAttribute('aria-expanded')!=='true';
+    $('[data-acordeon]').forEach(function(b){
+      var si=b===a&&abrir;
+      b.setAttribute('aria-expanded',String(si));
+      document.getElementById(b.getAttribute('data-acordeon')).inert=!si;
+    });
+    if(abrir&&a.getAttribute('data-acordeon')==='monto') campo.focus({preventScroll:true});
+    cobrar();
+  });});
+  campo.addEventListener('input',function(){
+    // Solo números y hasta dos decimales.
+    var t=campo.value.replace(/[^\\d.,]/g,'').replace(/^([^.]*\\.\\d{0,2}).*$/,'$1');
+    if(t!==campo.value) campo.value=t;
     cobrar();
   });
+  campo.addEventListener('keydown',function(e){if(e.key==='Enter'&&!document.querySelector('[data-cobro-caja]').hidden) cobro.click();});
   $('[name=servicio]').forEach(function(r){r.addEventListener('change',cobrar);});
   addEventListener('pageshow',cobrar);
 
