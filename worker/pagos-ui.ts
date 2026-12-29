@@ -223,11 +223,16 @@ ${sel('new')}{animation:vuelve .46s var(--sale) both}
 body.reparte .grupo{animation:vuelve .6s var(--sale) both;animation-delay:calc(var(--i)*60ms)}
 .pin.mal form{animation:tiembla .4s}
 
-/* ---------- Seis opciones no caben en fila en un celular: van de a tres ---------- */
+/* ---------- Siete opciones: en el celular van en dos columnas y, al elegir, en dos filas ---------- */
 @media (max-width:859px){
-  .metodos[data-elegido][style*="--n:6;"]{grid-template-columns:repeat(3,minmax(0,1fr))}
-  [data-elegido][style*="--n:6;"] .metodo{flex-direction:row;gap:7px;min-height:58px;padding:8px 6px 11px;border-radius:18px}
-  [data-elegido][style*="--n:6;"] .metodo .logo{width:28px;height:28px;border-radius:50%}
+  .metodos[style*="--n:7;"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  [style*="--n:7;"]:not([data-elegido]) .metodo{min-height:80px;padding:12px 12px 15px;gap:12px}
+  [style*="--n:7;"]:not([data-elegido]) .metodo:last-child{grid-column:1/-1}
+  [style*="--n:7;"]:not([data-elegido]) .metodo:not(:last-child)>svg{display:none}
+  .metodos[data-elegido][style*="--n:7;"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+  [data-elegido][style*="--n:7;"] .metodo{gap:5px;min-height:74px;padding:9px 2px 11px;border-radius:18px}
+  [data-elegido][style*="--n:7;"] .metodo .logo{width:30px;height:30px}
+  [data-elegido][style*="--n:7;"] .metodo b{font-size:13px}
 }
 @media (min-width:860px){.solo-movil{display:none}}
 @media (max-width:859px){.solo-pc{display:none}}
@@ -235,8 +240,9 @@ body.reparte .grupo{animation:vuelve .6s var(--sale) both;animation-delay:calc(v
 .volver{display:none}
 .muelle{position:sticky;bottom:0;background:var(--bg)}
 .cobro{padding:12px 0 16px}
+.pliegue .cobro{padding:0 18px 22px}
 @media (max-width:859px){
-  .muelle{position:fixed;z-index:2;left:0;right:0;bottom:var(--teclado,0px);display:flex;gap:10px;padding:12px 16px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line);view-transition-name:muelle}
+  .muelle{position:fixed;z-index:2;left:0;right:0;bottom:0;display:flex;gap:10px;padding:12px 16px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line);view-transition-name:muelle}
   body[data-grupo=""] .muelle{display:none}
   .volver{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:60px;padding-bottom:3px;border-radius:20px;background:var(--sup2);box-shadow:inset 0 0 0 1px #3d3d44,inset 0 -4px 0 rgba(0,0,0,.25);font-size:18px;font-weight:700;transition:transform .16s var(--sale)}
   .volver:active{transform:scale(.97)}
@@ -244,6 +250,10 @@ body.reparte .grupo{animation:vuelve .6s var(--sale) both;animation-delay:calc(v
   /* Con «Pagar» a la vista, los dos comparten la barra. */
   .volver:has(+.cobro:not([hidden])){flex:none;width:122px}
   .cobro{flex:1;padding:0}
+  /* Al escribir el monto no hay barra: el número y «Pagar» quedan sobre el teclado. */
+  body:has(#monto-valor:focus) .muelle{display:none}
+  body[data-grupo=tarjeta]:has([data-acordeon=monto][aria-expanded=true]) .caja{padding-bottom:60svh}
+  .pin{align-content:start;padding-top:84px}
   .cobro .btn{min-height:60px;padding:0 12px 3px}
   body:not([data-grupo=""]) .caja{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
   .destino{scroll-margin-bottom:120px}
@@ -256,9 +266,6 @@ body.reparte .grupo{animation:vuelve .6s var(--sale) both;animation-delay:calc(v
   body[data-grupo=""] .caja{padding-top:18px}
 }
 @media (max-width:359px){
-  [data-elegido][style*="--n:6;"] .metodo{gap:4px;padding:8px 3px 11px}
-  [data-elegido][style*="--n:6;"] .metodo .logo{width:22px;height:22px}
-  [data-elegido][style*="--n:6;"] .metodo b{font-size:12.5px}
   .volver:has(+.cobro:not([hidden])){width:106px;font-size:16px;gap:4px}
   .cobro .btn{font-size:16px}
   .cobro .btn>svg{display:none}
@@ -584,10 +591,16 @@ ${recibo('México, SPEI')}`,
       nombre: 'Cripto',
       logos: [iconos.usdt, iconos.usdc, iconos.eth].map((l) => `<span class="logo lleno">${l}</span>`),
       metodos: [
+        moneda('USDT', iconos.usdt, ['BEP20', 'ERC-20', 'Polygon']),
+        moneda('USDC', iconos.usdc, ['BEP20', 'ERC-20', 'Base']),
+        moneda('ETH', iconos.eth, ['ERC-20', 'BEP20', 'Base']),
+        moneda('SOL', iconos.sol, ['Solana']),
+        moneda('BNB', iconos.bnb, ['BEP20']),
+        moneda('BTCB', iconos.btc, ['BEP20'], 'No envíe Bitcoin nativo.'),
         {
           id: 'binance',
           nombre: 'Binance',
-          logo: iconos.bnb,
+          logo: iconos.binance,
           clase: 'lleno',
           cuerpo: `<div class="solo-movil">${enlace('Binance', binance)}</div>
 <div class="destino">
@@ -596,11 +609,6 @@ ${qrSvg(binance.pagar, 'Código QR para pagar con Binance')}
 </div>
 ${recibo('Binance')}`,
         },
-        moneda('USDT', iconos.usdt, ['BEP20', 'ERC-20', 'Polygon']),
-        moneda('USDC', iconos.usdc, ['BEP20', 'ERC-20', 'Base']),
-        moneda('ETH', iconos.eth, ['ERC-20', 'BEP20', 'Base']),
-        moneda('SOL', iconos.sol, ['Solana']),
-        moneda('BTCB', iconos.btc, ['BEP20'], 'No envíe Bitcoin nativo.'),
       ],
     },
   };
@@ -715,16 +723,6 @@ ${paneles}
   });
   addEventListener('popstate',function(){animar(pintar);});
 
-  // El teclado del celular tapa lo que está fijo abajo: la barra sube con él.
-  if(window.visualViewport){
-    var vista=visualViewport;
-    var subir=function(){
-      var alto=vista.scale>1.01?0:Math.max(0,innerHeight-vista.height-vista.offsetTop);
-      document.documentElement.style.setProperty('--teclado',alto+'px');
-    };
-    vista.addEventListener('resize',subir);vista.addEventListener('scroll',subir);
-  }
-
   function elegirRed(btn){
     var caja=btn.closest('[data-moneda]');
     $('[data-red]',caja).forEach(function(b){b.setAttribute('aria-pressed',String(b===btn));});
@@ -765,7 +763,10 @@ ${paneles}
       // Espera a que termine de escribir: «1» puede ser el inicio de «125».
       else if(campo.value&&c<MINIMO) avisoMinimo=setTimeout(function(){limite.textContent='El mínimo es '+dolares(MINIMO)+'.';limite.hidden=false;},1000);
     }
-    document.querySelector('[data-cobro-caja]').hidden=!href;
+    var caja=document.querySelector('[data-cobro-caja]');
+    var sitio=document.querySelector(cual==='monto'?'#monto>div':'.muelle');
+    if(caja.parentNode!==sitio) sitio.appendChild(caja);
+    caja.hidden=!href;
     if(href){cobro.href=href;document.querySelector('[data-cobro-texto]').textContent=texto;}
   }
   $('[data-acordeon]').forEach(function(a){a.addEventListener('click',function(){
@@ -784,6 +785,15 @@ ${paneles}
     if(t!==campo.value) campo.value=t;
     cobrar();
   });
+  // Con el teclado abierto queda media pantalla: se sube la tarjeta del monto
+  // para que el número y «Pagar» se vean sin mover nada.
+  function acomodar(){
+    if(ancho.matches||document.activeElement!==campo) return;
+    var tapa=window.visualViewport?visualViewport.offsetTop:0;
+    scrollBy(0,campo.closest('.acordeon').getBoundingClientRect().top-tapa-12);
+  }
+  campo.addEventListener('focus',function(){acomodar();setTimeout(acomodar,350);setTimeout(acomodar,700);});
+  if(window.visualViewport) visualViewport.addEventListener('resize',acomodar);
   campo.addEventListener('keydown',function(e){if(e.key==='Enter'&&!document.querySelector('[data-cobro-caja]').hidden) cobro.click();});
   $('[name=servicio]').forEach(function(r){r.addEventListener('change',cobrar);});
   addEventListener('pageshow',cobrar);
