@@ -19,11 +19,13 @@
     "medir:privacidad": "node scripts/check-privacidad.mjs",
     "medir:ataque": "node scripts/check-ataque.mjs",
     "medir:enlaces": "node scripts/check-links.mjs",
+    "medir:pagos": "node scripts/check-pagos.mjs",
     "astro": "astro",
     "build:cloudflare": "astro build && node scripts/cloudflare-assets.mjs",
-    "cloudflare:probar": "npm run build:cloudflare && npx --yes wrangler@4.158.0 deploy --dry-run",
+    "cloudflare:probar": "npm run build:cloudflare && npx --yes wrangler@4.158.0 deploy --dry-run && npx --yes wrangler@4.158.0 deploy --dry-run --config wrangler.pagos.jsonc",
     "cloudflare:dev": "npm run build:cloudflare && npx --yes wrangler@4.158.0 dev",
-    "cloudflare:desplegar": "npm run build:cloudflare && npx --yes wrangler@4.158.0 deploy"
+    "cloudflare:pagos:dev": "npx --yes wrangler@4.158.0 dev --config wrangler.pagos.jsonc",
+    "cloudflare:desplegar": "npm run build:cloudflare && npx --yes wrangler@4.158.0 deploy && npx --yes wrangler@4.158.0 deploy --config wrangler.pagos.jsonc"
   },
   "repository": {
     "type": "git",
