@@ -3,8 +3,10 @@
  * No decide el PIN ni guarda la sesión: solo pinta lo que el Worker ya autorizó.
  */
 import {
+  airtm,
   bancoPanama,
   bancoUsa,
+  binance,
   comprobante,
   cripto,
   paypal,
@@ -151,6 +153,7 @@ h1{font-size:34px;line-height:1.05;font-weight:750;letter-spacing:-.03em;text-wr
 .grande .v{font-size:38px;line-height:1.1;letter-spacing:-.03em;font-weight:750}
 .nota{color:var(--muted);font-size:15px;margin:0 4px 12px}
 
+.nota.nombre{margin:12px 4px 18px;text-align:center}
 .recibo{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
 .recibo p{flex:1 1 100%;color:var(--muted);font-size:15px;padding:0 4px}
 .recibo a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:56px;border-radius:18px;background:var(--sup2);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);font-weight:650;transition:transform .16s var(--sale)}
@@ -220,6 +223,14 @@ ${sel('new')}{animation:vuelve .46s var(--sale) both}
 body.reparte .grupo{animation:vuelve .6s var(--sale) both;animation-delay:calc(var(--i)*60ms)}
 .pin.mal form{animation:tiembla .4s}
 
+/* ---------- Seis opciones no caben en fila en un celular: van de a tres ---------- */
+@media (max-width:859px){
+  .metodos[data-elegido][style*="--n:6;"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  [data-elegido][style*="--n:6;"] .metodo{flex-direction:row;gap:7px;min-height:58px;padding:8px 6px 11px;border-radius:18px}
+  [data-elegido][style*="--n:6;"] .metodo .logo{width:28px;height:28px;border-radius:50%}
+}
+@media (min-width:860px){.solo-movil{display:none}}
+@media (max-width:859px){.solo-pc{display:none}}
 /* ---------- Volver, al alcance del pulgar ---------- */
 .volver{display:none}
 .muelle{position:sticky;bottom:0;background:var(--bg)}
@@ -245,6 +256,9 @@ body.reparte .grupo{animation:vuelve .6s var(--sale) both;animation-delay:calc(v
   body[data-grupo=""] .caja{padding-top:18px}
 }
 @media (max-width:359px){
+  [data-elegido][style*="--n:6;"] .metodo{gap:4px;padding:8px 3px 11px}
+  [data-elegido][style*="--n:6;"] .metodo .logo{width:22px;height:22px}
+  [data-elegido][style*="--n:6;"] .metodo b{font-size:12.5px}
   .volver:has(+.cobro:not([hidden])){width:106px;font-size:16px;gap:4px}
   .cobro .btn{font-size:16px}
   .cobro .btn>svg{display:none}
@@ -447,6 +461,12 @@ ${dato('Dirección', direccion)}
   };
 }
 
+/** Lo que se paga en la página de otro: un botón y el nombre que saldrá allá. */
+function enlace(nombre: string, pago: { pagar: string; nombre: string }): string {
+  return `<a class="btn" href="${escapeHtml(pago.pagar)}" target="_blank" rel="noopener">Pagar con ${nombre}${ui.flecha}</a>
+<p class="nota nombre">A nombre de ${escapeHtml(pago.nombre)}</p>`;
+}
+
 /** Para sumar un método (otra wallet, otro banco) basta agregarlo a su grupo. */
 function grupos(): Record<GrupoId, Grupo> {
   const opcion = (nombre: string, precio: string, href: string, boton: string): string =>
@@ -475,9 +495,13 @@ ${serviciosFijos.map((s) => opcion(s.nombre, s.precio, s.href, `Pagar ${s.precio
           id: 'paypal',
           nombre: 'PayPal',
           logo: iconos.paypal,
-          cuerpo: `<div class="datos">${dato('Enviar a', paypal.correo)}</div>
-<a class="btn" href="${escapeHtml(paypal.pagar)}" target="_blank" rel="noopener">Abrir PayPal${ui.flecha}</a>
-${recibo('PayPal')}`,
+          cuerpo: `${enlace('PayPal', paypal)}${recibo('PayPal')}`,
+        },
+        {
+          id: 'airtm',
+          nombre: 'Airtm',
+          logo: iconos.airtm,
+          cuerpo: `${enlace('Airtm', airtm)}${recibo('Airtm')}`,
         },
       ],
     },
@@ -521,8 +545,9 @@ ${dato('Cuenta', bancoUsa.cuenta)}
 ${dato('Routing (ACH y wire)', bancoUsa.routing)}
 ${dato('Tipo', bancoUsa.tipo)}
 ${dato('Titular', bancoUsa.titular)}
+${dato('Dirección del banco', bancoUsa.direccion)}
 </div>
-${copiarTodo([`Banco: ${bancoUsa.banco}`, `Tipo: ${bancoUsa.tipo}`, `Cuenta: ${bancoUsa.cuenta}`, `Routing ACH y Wire: ${bancoUsa.routing}`, `Titular: ${bancoUsa.titular}`])}
+${copiarTodo([`Banco: ${bancoUsa.banco}`, `Tipo: ${bancoUsa.tipo}`, `Cuenta: ${bancoUsa.cuenta}`, `Routing ACH y Wire: ${bancoUsa.routing}`, `Titular: ${bancoUsa.titular}`, `Dirección del banco: ${bancoUsa.direccion}`])}
 ${recibo('Estados Unidos')}`,
         },
         {
@@ -534,8 +559,9 @@ ${recibo('Estados Unidos')}`,
 ${dato('IBAN', enGrupos(sepa.iban), sepa.iban)}
 ${dato('BIC', sepa.bic)}
 ${dato('Banco', sepa.banco)}
+${dato('Titular', sepa.titular)}
 </div>
-${copiarTodo([`Banco: ${sepa.banco}`, `IBAN: ${sepa.iban}`, `BIC: ${sepa.bic}`, `Nota: ${sepa.nota}`])}
+${copiarTodo([`Banco: ${sepa.banco}`, `IBAN: ${sepa.iban}`, `BIC: ${sepa.bic}`, `Titular: ${sepa.titular}`, `Nota: ${sepa.nota}`])}
 ${recibo('Europa, SEPA')}`,
         },
         {
@@ -546,9 +572,10 @@ ${recibo('Europa, SEPA')}`,
           cuerpo: `<div class="datos">
 ${dato('CLABE', enGrupos(spei.clabe), spei.clabe)}
 ${dato('Institución', spei.institucion)}
+${dato('Titular', spei.titular)}
 </div>
 <p class="nota">Monto mínimo: ${escapeHtml(spei.minimo)}</p>
-${copiarTodo([`Institución: ${spei.institucion}`, `CLABE: ${spei.clabe}`, `Mínimo: ${spei.minimo}`])}
+${copiarTodo([`Institución: ${spei.institucion}`, `CLABE: ${spei.clabe}`, `Titular: ${spei.titular}`, `Mínimo: ${spei.minimo}`])}
 ${recibo('México, SPEI')}`,
         },
       ],
@@ -557,6 +584,18 @@ ${recibo('México, SPEI')}`,
       nombre: 'Cripto',
       logos: [iconos.usdt, iconos.usdc, iconos.eth].map((l) => `<span class="logo lleno">${l}</span>`),
       metodos: [
+        {
+          id: 'binance',
+          nombre: 'Binance',
+          logo: iconos.bnb,
+          clase: 'lleno',
+          cuerpo: `<div class="solo-movil">${enlace('Binance', binance)}</div>
+<div class="destino">
+${qrSvg(binance.pagar, 'Código QR para pagar con Binance')}
+<p class="alerta">Escanee con la app de Binance.<span class="solo-pc"> A nombre de ${escapeHtml(binance.nombre)}.</span></p>
+</div>
+${recibo('Binance')}`,
+        },
         moneda('USDT', iconos.usdt, ['BEP20', 'ERC-20', 'Polygon']),
         moneda('USDC', iconos.usdc, ['BEP20', 'ERC-20', 'Base']),
         moneda('ETH', iconos.eth, ['ERC-20', 'BEP20', 'Base']),
